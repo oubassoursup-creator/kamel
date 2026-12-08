@@ -1,0 +1,28 @@
+[build]
+  publish = "public"
+  command = "echo 'Site statique, rien à construire'"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/devis"
+  to = "/devis.html"
+  status = 200
+
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/devis*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

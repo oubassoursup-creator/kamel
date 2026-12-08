@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1a33">
+<title>Back-office · OBS Habitat</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-400.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-500.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-600.woff) format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-700.woff) format('woff');font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#0a1a33;--bg2:#0d2244;--card:rgba(255,255,255,.045);--cardb:rgba(255,255,255,.1);--ink:#fff;--text:#c7d2e1;--muted:#8a99b0;--blue:#007bff;--blue2:#4da3ff;--ok:#2fc28a;--warn:#f5b342;--bad:#ff7b72}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue2)}
+header{position:sticky;top:0;z-index:5;background:rgba(6,18,36,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--cardb)}
+.hin{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media (max-width:640px){.hin{gap:8px 10px}.hin nav{order:3;flex-basis:100%;display:grid;grid-template-columns:repeat(4,1fr)}.hin nav button{padding:8px 4px;text-align:center}.hin .out{margin-left:auto}}
+.hin img{height:36px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav button{background:none;border:0;padding:9px 12px;border-radius:9px;color:var(--muted);font-weight:600;cursor:pointer;white-space:nowrap;position:relative}
+nav button[aria-current=true]{background:rgba(0,123,255,.18);color:#fff}
+nav .pastille{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:var(--blue);color:#fff;font-size:11px;line-height:18px;text-align:center;margin-left:6px;padding:0 5px}
+.out{background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:24px;color:#fff;margin-bottom:4px}
+h2{font-size:18px;color:#fff;margin-bottom:10px}
+h3{font-size:15px;color:#fff;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--cardb);border-radius:14px;padding:18px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid2>*{min-width:0}
+input,select,textarea{min-width:0}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--cardb);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text)}
+.chip[aria-pressed=true]{background:rgba(0,123,255,.2);border-color:var(--blue);color:#fff}
+.list{display:grid;gap:10px;margin-top:14px}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--cardb);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;width:100%}
+.item:hover{border-color:rgba(77,163,255,.5)}
+.item b{color:#fff;display:block}
+.item small{color:var(--muted);font-size:13px}
+.item .r{text-align:right;flex:none}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.b-nouvelle{background:rgba(0,123,255,.22);color:#9cccff}
+.b-devis_envoye{background:rgba(245,179,66,.18);color:#f5c76b}
+.b-accepte{background:rgba(47,194,138,.18);color:#7fe0b8}
+.b-reserve{background:rgba(47,194,138,.28);color:#a5f0cf}
+.b-termine{background:rgba(255,255,255,.1);color:#c7d2e1}
+.b-refuse,.b-annule{background:rgba(255,123,114,.16);color:#ffb0aa}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#0067d8}
+.btn.sec{background:transparent;border:1.5px solid rgba(255,255,255,.22)}
+.btn.sec:hover{border-color:#fff}
+.btn.ok{background:#14a36b}.btn.ok:hover{background:#108a5a}
+.btn.bad{background:transparent;border:1.5px solid rgba(255,123,114,.5);color:#ffb0aa}
+.btn.sm{height:36px;padding:0 12px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],input[type=number],input[type=password],select,textarea{width:100%;height:42px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:0 12px}
+textarea{height:auto;min-height:84px;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+table{width:100%;border-collapse:collapse}
+.ln{border:1px solid var(--cardb);border-radius:10px;padding:8px;margin-top:8px;background:rgba(255,255,255,.02)}
+.ln .nums{display:grid;grid-template-columns:64px 72px 1fr auto 30px;gap:6px;margin-top:6px;align-items:center}
+.ln input{height:38px}
+.ln .t{text-align:right;white-space:nowrap;color:#fff;font-weight:600;min-width:64px}
+.ln small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+@media (min-width:760px){.ln{display:grid;grid-template-columns:1fr 360px;gap:8px;align-items:end}.ln .nums{margin-top:0}}
+.x{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;width:32px}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(0,123,255,.12);color:#fff;font-weight:700;font-size:18px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px}
+.kv dt{color:var(--muted)}.kv dd{color:#fff}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.photos img{width:120px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--cardb);cursor:zoom-in}
+.back{background:none;border:0;color:var(--blue2);cursor:pointer;font-weight:600;margin-bottom:10px}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14a36b;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.msg.bad{background:#c4382f}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+.day{flex:none;width:62px;border-radius:10px;border:1.5px solid var(--cardb);background:var(--card);padding:6px 2px;text-align:center;cursor:pointer;font-size:12px}
+.day b{display:block;font-size:18px;color:#fff}
+.day[aria-pressed=true],.hour[aria-pressed=true]{border-color:var(--blue);background:rgba(0,123,255,.22)}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:8px}
+.hour{height:38px;border-radius:9px;border:1.5px solid var(--cardb);background:var(--card);cursor:pointer;font-weight:600}
+.agenda .jour{margin-top:16px}
+.agenda .jour h3::first-letter{text-transform:uppercase}
+.ag{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--cardb);margin-top:6px;cursor:pointer}
+.ag .h{color:#fff;font-weight:700}
+.ag.bloc{border-style:dashed;cursor:default}
+.wk{display:grid;grid-template-columns:84px 28px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.wk input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:120px}
+.hist{margin-top:8px;display:grid;gap:6px;font-size:14px}
+.hist div{padding:8px 10px;border-left:2px solid var(--blue);background:rgba(255,255,255,.03)}
+.hist small{color:var(--muted);display:block;font-size:12px}
+.vide{color:var(--muted);text-align:center;padding:40px 10px}
+.due{color:var(--warn);font-weight:600}
+.login{max-width:380px;margin:12vh auto 0;padding:0 20px;text-align:center}
+.login img{height:64px;margin-bottom:24px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:30;display:grid;place-items:center;cursor:zoom-out}
+.zoom img{max-width:94vw;max-height:90vh;border-radius:8px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.tarif{display:grid;grid-template-columns:1fr 90px 90px;gap:6px 10px;align-items:center;font-size:14px}
+.tarif .h{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=x=>(Math.round((+x||0)*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:Number.isInteger(+x)?0:2,maximumFractionDigits:2})+' €';
+const jour=(s,o={weekday:'long',day:'numeric',month:'long'})=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('fr-FR',{...o,timeZone:'UTC'});};
+const heure=t=>t.replace(/^0/,'').replace(':00','h').replace(':','h');
+const quand=iso=>new Date(iso).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});
+const duree=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?String(m%60).padStart(2,'0'):'');
+const tel33=t=>{let d=String(t||'').replace(/\D/g,'');if(d.startsWith('0'))d='33'+d.slice(1);return d;};
+const nom=c=>`${c.prenom||''} ${c.nom||''}`.trim()||c.entreprise||'Sans nom';
+const STATUTS={nouvelle:'À traiter',devis_envoye:'Devis envoyé',accepte:'Accepté, date à fixer',reserve:'Rendez-vous réservé',termine:'Terminé',refuse:'Refusé',annule:'Annulé'};
+const SERVICE={lavage:'Lavage',film:'Pose de film',both:'Film + lavage'};
+const LIEUX={maison:'Maison',appartement:'Appartement',residence:'Résidence / copropriété',pro:'Commerce ou bureaux'};
+const FREQ={once:'Une fois','1m':'Tous les mois','2m':'Tous les 2 mois','3m':'Tous les 3 mois'};
+const VITRAGE={simple:'Simple vitrage',double:'Double vitrage',triple:'Triple vitrage',nsp:'À vérifier'};
+const ETAPES=['à contacter','contacté','à recontacter','demande reçue','devis envoyé','devis accepté','rendez-vous réservé','client','pas intéressé'];
+const SOURCES=['terrain','site','bouche-à-oreille','réseaux sociaux','WhatsApp','autre'];
+const JOURS=[[1,'Lundi'],[2,'Mardi'],[3,'Mercredi'],[4,'Jeudi'],[5,'Vendredi'],[6,'Samedi'],[0,'Dimanche']];
+let TOK=localStorage.getItem('obs_admin')||'',DATA=null,TAB='demandes',FILTRE='nouvelle',VUE=null,PHOTOS={};
+
+function toast(t,bad){const m=document.createElement('div');m.className='msg'+(bad?' bad':'');m.textContent=t;document.body.appendChild(m);setTimeout(()=>m.remove(),2600);}
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){TOK='';localStorage.removeItem('obs_admin');login();throw new Error('auth');}
+  const j=await r.json().catch(()=>({}));if(!r.ok){toast(j.error||'Erreur',true);throw new Error(j.error);}return j;}
+
+function login(err){$('#root').innerHTML=`<div class="login"><img src="/img/logo-obs-habitat.svg" alt="OBS Habitat"><h1>Back-office</h1><p class="sub">Demandes, devis, planning et clients</p>
+  <form id="lf" class="card" style="text-align:left"><label class="f" for="pw">Mot de passe</label><input type="password" id="pw" autocomplete="current-password" autofocus><p class="sub" style="color:var(--bad);margin-top:8px">${err||''}</p><div class="btns"><button class="btn" style="width:100%">Se connecter</button></div></form></div>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})});const j=await r.json().catch(()=>({}));
+    if(!r.ok)return login(r.status===503?'Mot de passe pas encore configuré dans Netlify (ADMIN_PASSWORD).':'Mot de passe incorrect.');TOK=j.token;localStorage.setItem('obs_admin',TOK);charger();};}
+
+async function charger(){try{DATA=await api('/api/admin/data');}catch{return;}lireHash();rendre();}
+function lireHash(){const h=location.hash.slice(1),[k,v]=h.split('=');if(k==='d'&&v){TAB='demandes';VUE={type:'d',id:v};}else if(k==='c'&&v){TAB='clients';VUE={type:'c',id:v};}}
+function aller(tab,vue){TAB=tab;VUE=vue||null;history.replaceState(null,'',vue?`#${vue.type}=${vue.id}`:'#');rendre();scrollTo(0,0);}
+
+function rendre(){if(!DATA)return;const nv=DATA.demandes.filter(d=>d.statut==='nouvelle').length,due=DATA.clients.filter(c=>c.relance&&c.relance<=DATA.aujourdhui&&c.etape!=='pas intéressé').length;
+  $('#root').innerHTML=`<header><div class="hin"><img src="/img/logo-obs-habitat.svg" alt="OBS Habitat"><nav>
+  ${[['demandes','Demandes',nv],['planning','Planning',0],['clients','Clients',due],['tarifs','Tarifs',0]].map(([k,l,n])=>`<button data-tab="${k}" aria-current="${TAB===k}">${l}${n?`<span class="pastille">${n}</span>`:''}</button>`).join('')}
+  </nav><button class="out" id="logout">Quitter</button></div></header><main id="main"></main>`;
+  $$('[data-tab]').forEach(b=>b.onclick=()=>aller(b.dataset.tab));$('#logout').onclick=()=>{localStorage.removeItem('obs_admin');TOK='';login();};
+  if(!DATA.mail)$('#main').insertAdjacentHTML('beforebegin','<div style="max-width:1100px;margin:10px auto 0;padding:0 16px"><div class="card" style="border-color:rgba(245,179,66,.5);margin:0">Les mails ne partent pas encore : ajoute <b>SMTP_PASS</b> dans Netlify (mot de passe de contact@obshabitat.fr).</div></div>');
+  ({demandes:VUE?.type==='d'?ficheDemande:listeDemandes,planning:planning,clients:VUE?.type==='c'?ficheClient:listeClients,tarifs:tarifs})[TAB]();}
+
+// ---------------- Demandes ----------------
+function listeDemandes(){const F={nouvelle:d=>d.statut==='nouvelle',envoye:d=>d.statut==='devis_envoye',rdv:d=>['accepte','reserve'].includes(d.statut),fini:d=>['termine','refuse','annule'].includes(d.statut),tous:()=>true};
+  const L=DATA.demandes.filter(F[FILTRE]);
+  $('#main').innerHTML=`<h1>Demandes</h1><p class="sub">Chaque demande du site arrive ici avec un brouillon de devis calculé depuis tes tarifs.</p>
+  <div class="chips">${[['nouvelle','À traiter'],['envoye','Devis envoyés'],['rdv','Acceptés'],['fini','Terminés'],['tous','Toutes']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${FILTRE===k}">${l} (${DATA.demandes.filter(F[k]).length})</button>`).join('')}</div>
+  <div class="list">${L.length?L.map(d=>`<button class="item" data-id="${d.id}"><div><b>${esc(nom(d.client))}</b><small>${SERVICE[d.service]} · ${esc(LIEUX[d.lieu]||'')} · ${esc(d.client.ville||d.client.cp)} · ${quand(d.cree)}</small>${d.rdv&&d.statut==='reserve'?`<small style="display:block;color:#a5f0cf">RDV ${jour(d.rdv.date,{weekday:'short',day:'numeric',month:'short'})} à ${heure(d.rdv.debut)}</small>`:''}</div><div class="r"><span class="badge b-${d.statut}">${STATUTS[d.statut]}</span><small style="display:block;margin-top:4px">${eur(tot(d.devis.lignes))}</small></div></button>`).join(''):'<p class="vide">Rien ici pour le moment.</p>'}</div>`;
+  $$('[data-f]').forEach(b=>b.onclick=()=>{FILTRE=b.dataset.f;listeDemandes();});
+  $$('.item[data-id]').forEach(b=>b.onclick=()=>aller('demandes',{type:'d',id:b.dataset.id}));}
+const tot=l=>(l||[]).reduce((t,x)=>t+(+x.qte||0)*(+x.pu||0),0);
+function detailVitres(o){return Object.entries(o||{}).filter(([,n])=>n>0).map(([k,n])=>`${n} × ${(DATA.vitres[k]?.nom||k).toLowerCase()}`).join(', ')||'—';}
+
+function ficheDemande(){const d=DATA.demandes.find(x=>x.id===VUE.id);if(!d){$('#main').innerHTML='<p class="vide">Demande introuvable.</p>';return;}
+  const c=d.client,adr=[c.adresse,c.cp,c.ville].filter(Boolean).join(' '),L=JSON.parse(JSON.stringify(d.devis.lignes||[]));
+  const kv=[['Adresse',adr||'—'],['Contact',[c.tel,c.email].filter(Boolean).join(' · ')],['Service',SERVICE[d.service]],['Lieu',LIEUX[d.lieu]]];
+  if(d.service!=='lavage')kv.push(['Besoins',(d.besoins||[]).map(b=>DATA.besoins[b]).join(', ')||'—'],['Vitrage',VITRAGE[d.vitrage]||'—'],['À équiper',detailVitres(d.vitresFilm)]);
+  if(d.service!=='film')kv.push(['À laver',detailVitres(d.vitresLavage)],['Côtés',(d.cotes==='ext'?'Extérieur seulement':'Intérieur et extérieur')+(d.carreaux?' · petits carreaux':'')],['Fréquence',FREQ[d.freq]]);
+  if(d.acces)kv.push(['Accès',d.acces]);if(d.message)kv.push(['Message',d.message]);
+  const wa=`https://wa.me/${tel33(c.tel)}?text=${encodeURIComponent(`Bonjour ${c.prenom}, c'est Kamel d'OBS Habitat.`)}`;
+  const waRdv=d.rdv?`https://wa.me/${tel33(c.tel)}?text=${encodeURIComponent(`Bonjour ${c.prenom}, c'est Kamel d'OBS Habitat. Je vous confirme mon passage le ${jour(d.rdv.date)} à ${heure(d.rdv.debut)} pour votre devis ${d.devis.num} (${eur(tot(d.devis.lignes))}). À bientôt !`)}`:'';
+  $('#main').innerHTML=`<button class="back" id="back">← Demandes</button>
+  <div class="row" style="align-items:flex-start"><div><h1>${esc(nom(c))}</h1><p class="sub">Reçue le ${quand(d.cree)}${d.devis.num?` · devis ${esc(d.devis.num)}`:''}</p></div><div style="flex:none"><span class="badge b-${d.statut}">${STATUTS[d.statut]}</span></div></div>
+  <div class="btns"><a class="btn sec sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" href="tel:${esc(c.tel)}">Appeler</a><a class="btn sec sm" href="mailto:${esc(c.email)}">E-mail</a>${adr?`<a class="btn sec sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adr)}">Itinéraire</a>`:''}${d.clientId?`<button class="btn sec sm" id="vers-client">Fiche client</button>`:''}</div>
+  ${d.statut==='reserve'&&d.rdv?`<div class="card" style="border-color:rgba(47,194,138,.5)"><h2>Rendez-vous : ${jour(d.rdv.date)} à ${heure(d.rdv.debut)}</h2><p class="sub">Durée prévue ${duree(d.rdv.duree)} · ${esc(adr)}</p><div class="btns"><a class="btn ok" href="${waRdv}" target="_blank" rel="noopener">Envoyer la confirmation WhatsApp</a><button class="btn sec" id="chg-rdv">Changer la date</button><button class="btn bad" id="annul-rdv">Annuler le rendez-vous</button></div><div id="picker"></div></div>`:''}
+  ${d.statut==='accepte'?`<div class="card" style="border-color:rgba(47,194,138,.5)"><h2>Devis accepté, date à fixer</h2><p class="sub">Accepté par ${esc(d.acceptation?.nom||'')} le ${d.acceptation?quand(d.acceptation.le):''}. Le client peut encore choisir sa date depuis son lien, ou fixe-la ici.</p><div class="btns"><button class="btn" id="chg-rdv">Fixer la date</button></div><div id="picker"></div></div>`:''}
+  <div class="card"><h2>La demande</h2><dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${d.photos?.length?`<h3 style="margin-top:14px">Photos</h3><div class="photos" id="photos">${d.photos.map(k=>`<img data-k="${esc(k)}" alt="Photo du client">`).join('')}</div>`:''}</div>
+  <div class="card"><div class="row"><h2 style="margin:0">Devis</h2><div style="flex:none"><button class="btn sec sm" id="recalc">Recalculer avec mes tarifs</button></div></div>
+    <p class="hint">Corrige les lignes si besoin. Les lignes à 0 € s'affichent « Offert » pour le client.</p>
+    <div id="lignes"></div>
+    <button class="btn sec sm" id="add" style="margin-top:8px">+ Ajouter une ligne</button>
+    <div class="total"><span>Total</span><span id="total"></span></div>
+    <div class="row" style="margin-top:6px"><div><label class="f" for="duree">Durée de l'intervention (minutes)</label><input type="number" id="duree" min="15" step="15" value="${d.devis.duree||60}"></div><div></div></div>
+    <label class="f" for="note">Message pour le client (affiché sur le devis)</label><textarea id="note" placeholder="Ex. : Merci pour votre demande ! Les rebords sont compris.">${esc(d.devis.note||'')}</textarea>
+    <div class="btns"><button class="btn sec" id="save">Enregistrer le devis</button><button class="btn" id="send">${d.devis.num?'Renvoyer le devis':'Envoyer le devis au client'}</button></div>
+    <div id="lien">${d.lien?`<p class="hint">Lien client : <a href="${d.lien}" target="_blank" rel="noopener">ouvrir la page du devis</a> · <button class="btn sec sm" id="cp">Copier le lien</button></p>`:''}</div></div>
+  <details class="card"><summary style="cursor:pointer;color:#fff;font-weight:600">Coordonnées du client et note interne</summary>${['prenom','nom','tel','email','adresse','cp','ville'].map(k=>`<label class="f" for="cl-${k}">${{prenom:'Prénom',nom:'Nom',tel:'Téléphone',email:'E-mail',adresse:'Adresse',cp:'Code postal',ville:'Ville'}[k]}</label><input type="text" id="cl-${k}" value="${esc(c[k]||'')}">`).join('')}
+    <label class="f" for="notes">Note interne (le client ne la voit pas)</label><textarea id="notes">${esc(d.notes||'')}</textarea><div class="btns"><button class="btn sec sm" id="save-cl">Enregistrer</button></div></details>
+  <div class="card"><h2>Suite</h2><div class="btns">${d.statut==='reserve'?'<button class="btn ok" id="fini">Intervention faite</button>':''}${['nouvelle','devis_envoye','accepte'].includes(d.statut)?'<button class="btn bad" id="refus">Devis refusé</button>':''}${['termine','refuse','annule'].includes(d.statut)?'<button class="btn sec" id="reouvrir">Rouvrir</button>':''}<button class="btn bad" id="suppr">Supprimer la demande</button></div>
+    ${d.statut==='termine'?'<p class="hint">Pense à noter la recette dans Mission 25 (Finances OBS) avec le numéro de devis.</p>':''}</div>`;
+  const tb=$('#lignes');
+  const dessine=()=>{tb.innerHTML=L.map((l,i)=>`<div class="ln"><div><small>Désignation</small><input type="text" data-i="${i}" data-k="lib" value="${esc(l.lib)}" aria-label="Désignation"></div><div class="nums"><div><small>Qté</small><input type="number" step="any" data-i="${i}" data-k="qte" value="${l.qte}" aria-label="Quantité"></div><div><small>Unité</small><input type="text" data-i="${i}" data-k="unite" value="${esc(l.unite||'u')}" aria-label="Unité"></div><div><small>Prix unit. €</small><input type="number" step="any" data-i="${i}" data-k="pu" value="${l.pu}" aria-label="Prix unitaire"></div><div><small>Total</small><span class="t">${eur(l.qte*l.pu)}</span></div><button class="x" data-del="${i}" aria-label="Supprimer la ligne">×</button></div></div>`).join('');
+    $('#total').textContent=eur(tot(L));
+    tb.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{const l=L[+inp.dataset.i],k=inp.dataset.k;l[k]=k==='qte'||k==='pu'?(+inp.value||0):inp.value;inp.closest('.ln').querySelector('.t').textContent=eur(l.qte*l.pu);$('#total').textContent=eur(tot(L));});
+    tb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.del,1);dessine();});};
+  dessine();
+  $('#back').onclick=()=>aller('demandes');
+  if($('#vers-client'))$('#vers-client').onclick=()=>aller('clients',{type:'c',id:d.clientId});
+  $('#add').onclick=()=>{L.push({lib:'',qte:1,unite:'u',pu:0});dessine();tb.querySelector('.ln:last-child input').focus();};
+  $('#recalc').onclick=async()=>{const j=await api('/api/admin/brouillon',{id:d.id});L.splice(0,L.length,...j.devis.lignes);$('#duree').value=j.devis.duree;dessine();toast('Recalculé avec la grille actuelle');};
+  const patchDevis=()=>({devis:{lignes:L.filter(l=>l.lib.trim()),duree:+$('#duree').value,note:$('#note').value}});
+  const maj=j=>{const i=DATA.demandes.findIndex(x=>x.id===d.id);DATA.demandes[i]=j.demande;};
+  $('#save').onclick=async()=>{maj(await api('/api/admin/demande',{id:d.id,patch:patchDevis()}));toast('Devis enregistré');ficheDemande();};
+  $('#send').onclick=async()=>{if(!L.filter(l=>l.lib.trim()).length)return toast('Le devis est vide',true);
+    if(!confirm(`Envoyer le devis de ${eur(tot(L))} à ${c.email} ?`))return;
+    maj(await api('/api/admin/demande',{id:d.id,patch:patchDevis()}));const j=await api('/api/admin/envoyer-devis',{id:d.id});maj(j);
+    toast(j.mail?'Devis envoyé par e-mail':'Devis prêt, mais le mail n\'est pas parti : copie le lien et envoie-le sur WhatsApp',!j.mail);ficheDemande();};
+  $('#save-cl').onclick=async()=>{const client={};['prenom','nom','tel','email','adresse','cp','ville'].forEach(k=>client[k]=$('#cl-'+k).value);maj(await api('/api/admin/demande',{id:d.id,patch:{client,notes:$('#notes').value}}));toast('Enregistré');};
+  const statut=async s=>{maj(await api('/api/admin/demande',{id:d.id,patch:{statut:s}}));await charger();};
+  if($('#fini'))$('#fini').onclick=()=>statut('termine');
+  if($('#refus'))$('#refus').onclick=()=>confirm('Marquer ce devis comme refusé ?')&&statut('refuse');
+  if($('#reouvrir'))$('#reouvrir').onclick=()=>statut(d.devis.num?'devis_envoye':'nouvelle');
+  $('#suppr').onclick=async()=>{if(!confirm('Supprimer définitivement cette demande et ses photos ?'))return;await api('/api/admin/supprimer-demande',{id:d.id});await charger();aller('demandes');};
+  if($('#annul-rdv'))$('#annul-rdv').onclick=async()=>{if(!confirm('Annuler ce rendez-vous ? Le créneau redevient libre.'))return;maj(await api('/api/admin/demande',{id:d.id,patch:{rdv:null}}));toast('Rendez-vous annulé. Préviens le client sur WhatsApp.');ficheDemande();};
+  if($('#chg-rdv'))$('#chg-rdv').onclick=()=>choisirDate(d);
+  if($('#cp'))$('#cp').onclick=()=>navigator.clipboard.writeText(d.lien).then(()=>toast('Lien copié'));
+  // photos protégées : chargées avec le jeton
+  $$('#photos img').forEach(async img=>{const k=img.dataset.k;if(!PHOTOS[k]){const r=await fetch('/api/admin/photo?k='+encodeURIComponent(k),{headers:{Authorization:'Bearer '+TOK}});if(r.ok)PHOTOS[k]=URL.createObjectURL(await r.blob());}
+    if(PHOTOS[k]){img.src=PHOTOS[k];img.onclick=()=>{const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${PHOTOS[k]}" alt="">`;z.onclick=()=>z.remove();document.body.appendChild(z);};}});}
+
+async function choisirDate(d){const box=$('#picker');box.innerHTML='<p class="hint">Chargement des créneaux…</p>';
+  const j=await api(`/api/admin/creneaux?duree=${d.devis.duree||60}&ignore=${d.id}`);let S={date:j.jours[0]?.date||'',debut:''};
+  const draw=()=>{const jj=j.jours.find(x=>x.date===S.date);box.innerHTML=!j.jours.length?'<p class="hint">Aucun créneau libre : vérifie tes horaires et jours off.</p>':`<div class="days" style="margin-top:12px">${j.jours.map(x=>{const[y,m,dd]=x.date.split('-');return`<button class="day" data-d="${x.date}" aria-pressed="${x.date===S.date}">${jour(x.date,{weekday:'short'})}<b>${+dd}</b>${jour(x.date,{month:'short'})}</button>`;}).join('')}</div>
+    <div class="hours">${(jj?jj.heures:[]).map(h=>`<button class="hour" data-h="${h}" aria-pressed="${h===S.debut}">${heure(h)}</button>`).join('')}</div><div class="btns"><button class="btn" id="valider-rdv" ${S.debut?'':'disabled'}>Valider ${S.debut?`le ${jour(S.date)} à ${heure(S.debut)}`:''}</button></div>`;
+    box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.date=b.dataset.d;S.debut='';draw();});box.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{S.debut=b.dataset.h;draw();});
+    const v=$('#valider-rdv');if(v)v.onclick=async()=>{const r=await api('/api/admin/demande',{id:d.id,patch:{rdv:{date:S.date,debut:S.debut,duree:d.devis.duree}}});const i=DATA.demandes.findIndex(x=>x.id===d.id);DATA.demandes[i]=r.demande;toast('Rendez-vous fixé. Envoie la confirmation WhatsApp.');ficheDemande();};};
+  draw();}
+
+// ---------------- Planning ----------------
+function planning(){const P=JSON.parse(JSON.stringify(DATA.planning)),auj=DATA.aujourdhui;
+  const rdvs=DATA.demandes.filter(d=>d.statut==='reserve'&&d.rdv&&d.rdv.date>=auj).map(d=>({...d.rdv,d}));
+  const blocs=(P.blocs||[]).filter(b=>b.date>=auj).map(b=>({date:b.date,debut:b.debut,fin:b.fin,bloc:b}));
+  const ev=[...rdvs,...blocs].sort((a,b)=>(a.date+a.debut).localeCompare(b.date+b.debut));const parJour={};ev.forEach(e=>(parJour[e.date]=parJour[e.date]||[]).push(e));
+  const offAVenir=(P.off||[]).filter(o=>(o.au||o.du)>=auj).sort((a,b)=>a.du.localeCompare(b.du));
+  $('#main').innerHTML=`<h1>Planning</h1><p class="sub">Les clients ne peuvent réserver que sur tes horaires, hors jours off et créneaux bloqués.</p>
+  <div class="card agenda"><h2>À venir</h2>${Object.keys(parJour).length?Object.entries(parJour).map(([dt,L])=>`<div class="jour"><h3>${jour(dt)}${dt===auj?' · aujourd\'hui':''}</h3>${L.map(e=>e.bloc?`<div class="ag bloc"><span class="h">${heure(e.debut)}</span><span>Bloqué jusqu'à ${heure(e.fin)}${e.bloc.motif?' · '+esc(e.bloc.motif):''}</span><span></span></div>`:`<div class="ag" data-id="${e.d.id}"><span class="h">${heure(e.debut)}</span><span><b style="color:#fff">${esc(nom(e.d.client))}</b><br><small class="sub">${SERVICE[e.d.service]} · ${duree(e.duree)} · ${esc([e.d.client.adresse,e.d.client.ville].filter(Boolean).join(', '))}</small></span><span>${eur(tot(e.d.devis.lignes))}</span></div>`).join('')}</div>`).join(''):'<p class="vide">Aucun rendez-vous à venir.</p>'}</div>
+  <div class="grid2"><div class="card"><h2>Horaires de travail</h2><p class="hint">Décoche un jour pour qu'il ne soit jamais proposé.</p>
+    ${JOURS.map(([n,l])=>{const h=P.jours[n];return`<div class="wk"><span>${l}</span><input type="checkbox" data-on="${n}" ${h?'checked':''} aria-label="Travaillé le ${l}"><input type="time" data-de="${n}" value="${h?h[0]:'09:00'}" ${h?'':'disabled'} aria-label="Début ${l}"><input type="time" data-a="${n}" value="${h?h[1]:'18:00'}" ${h?'':'disabled'} aria-label="Fin ${l}"></div>`;}).join('')}
+    <div class="row" style="margin-top:10px"><div><label class="f" for="tampon">Trajet entre 2 RDV (min)</label><input type="number" id="tampon" min="0" step="5" value="${P.tampon}"></div><div><label class="f" for="pas">Heures proposées toutes les (min)</label><input type="number" id="pas" min="15" step="15" value="${P.pas}"></div></div>
+    <div class="row"><div><label class="f" for="delai">Réservation au plus tôt à J+</label><input type="number" id="delai" min="0" max="14" value="${P.delaiJours}"></div><div><label class="f" for="horizon">Jours proposés à l'avance</label><input type="number" id="horizon" min="7" max="90" value="${P.horizon}"></div></div>
+    <div class="btns"><button class="btn" id="save-h">Enregistrer les horaires</button></div></div>
+  <div><div class="card"><h2>Jours off</h2><p class="hint">Vacances, formation, impératifs : personne ne peut réserver ces jours-là.</p>
+    <div class="list">${offAVenir.length?offAVenir.map(o=>`<div class="item" style="cursor:default"><div><b>${o.du===o.au?jour(o.du):`Du ${jour(o.du,{day:'numeric',month:'short'})} au ${jour(o.au,{day:'numeric',month:'short'})}`}</b><small>${esc(o.motif||'')}</small></div><button class="x" data-off="${o.id}" aria-label="Supprimer">×</button></div>`).join(''):'<p class="sub">Aucun jour off prévu.</p>'}</div>
+    <div class="row" style="margin-top:10px"><div><label class="f" for="off-du">Du</label><input type="date" id="off-du" min="${auj}"></div><div><label class="f" for="off-au">Au (inclus)</label><input type="date" id="off-au" min="${auj}"></div></div>
+    <label class="f" for="off-m">Motif (pour toi)</label><input type="text" id="off-m" placeholder="Formation à Thionville"><div class="btns"><button class="btn sec" id="add-off">Ajouter</button></div></div>
+  <div class="card"><h2>Bloquer un créneau</h2><p class="hint">Un rendez-vous perso ou une tournée de prospection sur un jour travaillé.</p>
+    <div class="row"><div><label class="f" for="b-d">Date</label><input type="date" id="b-d" min="${auj}"></div><div><label class="f" for="b-1">De</label><input type="time" id="b-1" value="14:00"></div><div><label class="f" for="b-2">À</label><input type="time" id="b-2" value="16:00"></div></div>
+    <label class="f" for="b-m">Motif</label><input type="text" id="b-m" placeholder="Prospection centre-ville"><div class="btns"><button class="btn sec" id="add-bloc">Bloquer</button></div>
+    <div class="list">${(P.blocs||[]).filter(b=>b.date>=auj).map(b=>`<div class="item" style="cursor:default"><div><b>${jour(b.date,{weekday:'short',day:'numeric',month:'short'})} · ${heure(b.debut)} – ${heure(b.fin)}</b><small>${esc(b.motif||'')}</small></div><button class="x" data-bloc="${b.id}" aria-label="Supprimer">×</button></div>`).join('')}</div></div></div></div>`;
+  $$('.ag[data-id]').forEach(b=>b.onclick=()=>aller('demandes',{type:'d',id:b.dataset.id}));
+  $$('[data-on]').forEach(cb=>cb.onchange=()=>{const n=cb.dataset.on;$(`[data-de="${n}"]`).disabled=!cb.checked;$(`[data-a="${n}"]`).disabled=!cb.checked;});
+  const save=async p=>{const j=await api('/api/admin/planning',{planning:p});DATA.planning=j.planning;toast('Planning enregistré');planning();};
+  $('#save-h').onclick=()=>{const jours={};JOURS.forEach(([n])=>{jours[n]=$(`[data-on="${n}"]`).checked?[$(`[data-de="${n}"]`).value,$(`[data-a="${n}"]`).value]:null;});save({...P,jours,tampon:+$('#tampon').value,pas:+$('#pas').value,delaiJours:+$('#delai').value,horizon:+$('#horizon').value});};
+  $('#add-off').onclick=()=>{const du=$('#off-du').value,au=$('#off-au').value||du;if(!du)return toast('Choisis au moins une date',true);if(au<du)return toast('La fin est avant le début',true);save({...P,off:[...P.off,{du,au,motif:$('#off-m').value}]});};
+  $$('[data-off]').forEach(b=>b.onclick=()=>save({...P,off:P.off.filter(o=>o.id!==b.dataset.off)}));
+  $('#add-bloc').onclick=()=>{const date=$('#b-d').value,debut=$('#b-1').value,fin=$('#b-2').value;if(!date||!debut||!fin||fin<=debut)return toast('Date ou heures invalides',true);save({...P,blocs:[...(P.blocs||[]),{date,debut,fin,motif:$('#b-m').value}]});};
+  $$('[data-bloc]').forEach(b=>b.onclick=()=>save({...P,blocs:P.blocs.filter(o=>o.id!==b.dataset.bloc)}));}
+
+// ---------------- Clients ----------------
+let RECH='',ETAPE='';
+function listeClients(){const q=RECH.toLowerCase(),auj=DATA.aujourdhui;
+  const L=DATA.clients.filter(c=>(!ETAPE||(ETAPE==='relance'?c.relance&&c.relance<=auj&&c.etape!=='pas intéressé':c.etape===ETAPE))&&(!q||[c.prenom,c.nom,c.entreprise,c.tel,c.email,c.ville].join(' ').toLowerCase().includes(q)));
+  $('#main').innerHTML=`<div class="row"><div><h1>Clients et prospects</h1><p class="sub">Les demandes du site créent les fiches toutes seules. Ajoute ici les gens rencontrés sur le terrain.</p></div><div style="flex:none"><button class="btn" id="nouveau">+ Nouveau contact</button></div></div>
+  <input type="text" id="rech" placeholder="Rechercher un nom, un commerce, une ville…" value="${esc(RECH)}" style="margin-top:14px">
+  <div class="chips"><button class="chip" data-e="" aria-pressed="${!ETAPE}">Tous (${DATA.clients.length})</button><button class="chip" data-e="relance" aria-pressed="${ETAPE==='relance'}">À relancer</button>${ETAPES.map(e=>{const n=DATA.clients.filter(c=>c.etape===e).length;return n?`<button class="chip" data-e="${e}" aria-pressed="${ETAPE===e}">${e} (${n})</button>`:'';}).join('')}</div>
+  <div class="list">${L.length?L.map(c=>`<button class="item" data-id="${c.id}"><div><b>${esc(c.entreprise?`${c.entreprise}${nom(c)!=='Sans nom'&&nom(c)!==c.entreprise?' · '+nom(c):''}`:nom(c))}</b><small>${esc([c.ville||c.cp,c.source].filter(Boolean).join(' · '))}${c.relance?` · <span class="${c.relance<=auj?'due':''}">relance ${jour(c.relance,{day:'numeric',month:'short'})}</span>`:''}</small></div><div class="r"><span class="badge ${c.type==='client'?'b-reserve':'b-nouvelle'}">${esc(c.etape||c.type)}</span></div></button>`).join(''):'<p class="vide">Aucun contact.</p>'}</div>`;
+  $('#rech').oninput=e=>{RECH=e.target.value;const p=e.target.selectionStart;listeClients();const r=$('#rech');r.focus();r.setSelectionRange(p,p);};
+  $$('[data-e]').forEach(b=>b.onclick=()=>{ETAPE=b.dataset.e;listeClients();});
+  $$('.item[data-id]').forEach(b=>b.onclick=()=>aller('clients',{type:'c',id:b.dataset.id}));
+  $('#nouveau').onclick=()=>aller('clients',{type:'c',id:'nouveau'});}
+
+function ficheClient(){const neuf=VUE.id==='nouveau',c=neuf?{source:'terrain',etape:'à contacter',type:'prospect',historique:[],demandes:[]}:DATA.clients.find(x=>x.id===VUE.id);
+  if(!c){$('#main').innerHTML='<p class="vide">Contact introuvable.</p>';return;}
+  const F=[['entreprise','Commerce / entreprise'],['prenom','Prénom'],['nom','Nom'],['tel','Téléphone'],['email','E-mail'],['adresse','Adresse'],['cp','Code postal'],['ville','Ville']];
+  const dem=DATA.demandes.filter(d=>(c.demandes||[]).includes(d.id));
+  $('#main').innerHTML=`<button class="back" id="back">← Clients</button><h1>${neuf?'Nouveau contact':esc(c.entreprise||nom(c))}</h1>${neuf?'':`<p class="sub">Créé le ${quand(c.cree)}</p>`}
+  ${!neuf&&c.tel?`<div class="btns"><a class="btn sec sm" target="_blank" rel="noopener" href="https://wa.me/${tel33(c.tel)}">WhatsApp</a><a class="btn sec sm" href="tel:${esc(c.tel)}">Appeler</a>${c.email?`<a class="btn sec sm" href="mailto:${esc(c.email)}">E-mail</a>`:''}</div>`:''}
+  <div class="grid2"><div class="card"><h2>Coordonnées</h2>${F.map(([k,l])=>`<label class="f" for="f-${k}">${l}</label><input type="text" id="f-${k}" value="${esc(c[k]||'')}">`).join('')}</div>
+  <div><div class="card"><h2>Suivi</h2><label class="f" for="f-etape">Étape</label><select id="f-etape">${ETAPES.map(e=>`<option ${c.etape===e?'selected':''}>${e}</option>`).join('')}</select>
+    <div class="row"><div><label class="f" for="f-type">Type</label><select id="f-type"><option value="prospect" ${c.type!=='client'?'selected':''}>Prospect</option><option value="client" ${c.type==='client'?'selected':''}>Client</option></select></div><div><label class="f" for="f-source">Source</label><select id="f-source">${SOURCES.map(s=>`<option ${c.source===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+    <label class="f" for="f-relance">Date de relance</label><input type="date" id="f-relance" value="${esc(c.relance||'')}">
+    <label class="f" for="f-notes">Notes</label><textarea id="f-notes" placeholder="Ce qu'il a dit, ce qu'il veut, quand repasser…">${esc(c.notes||'')}</textarea>
+    <div class="btns"><button class="btn" id="save">Enregistrer</button>${neuf?'':'<button class="btn bad" id="suppr">Supprimer</button>'}</div></div>
+  ${neuf?'':`<div class="card"><h2>Historique</h2><div class="row"><input type="text" id="h-txt" placeholder="Ex. : passé le voir, repasser lundi"><div style="flex:none"><button class="btn sec" id="h-add">Ajouter</button></div></div>
+    <div class="hist">${[...(c.historique||[])].reverse().map(h=>`<div><small>${quand(h.le)}</small>${esc(h.texte)}</div>`).join('')||'<p class="sub">Rien pour l\'instant.</p>'}</div></div>
+  ${dem.length?`<div class="card"><h2>Demandes</h2><div class="list">${dem.map(d=>`<button class="item" data-d="${d.id}"><div><b>${SERVICE[d.service]}</b><small>${quand(d.cree)}${d.devis.num?' · '+esc(d.devis.num):''}</small></div><div class="r"><span class="badge b-${d.statut}">${STATUTS[d.statut]}</span><small style="display:block">${eur(tot(d.devis.lignes))}</small></div></button>`).join('')}</div></div>`:''}`}</div></div>`;
+  $('#back').onclick=()=>aller('clients');
+  $$('[data-d]').forEach(b=>b.onclick=()=>aller('demandes',{type:'d',id:b.dataset.d}));
+  const lire=()=>{const o={id:neuf?undefined:c.id};F.forEach(([k])=>o[k]=$('#f-'+k).value);['etape','type','source','relance','notes'].forEach(k=>o[k]=$('#f-'+k).value);return o;};
+  $('#save').onclick=async()=>{const o=lire();if(!o.prenom&&!o.nom&&!o.entreprise)return toast('Indique au moins un nom ou un commerce',true);
+    const j=await api('/api/admin/client',{client:o,ajoutHistorique:neuf?`Contact ajouté (${o.source})`:undefined});const i=DATA.clients.findIndex(x=>x.id===j.client.id);if(i<0)DATA.clients.unshift(j.client);else DATA.clients[i]=j.client;toast('Fiche enregistrée');aller('clients',{type:'c',id:j.client.id});};
+  if($('#suppr'))$('#suppr').onclick=async()=>{if(!confirm('Supprimer cette fiche ? Les demandes liées restent dans l\'onglet Demandes.'))return;await api('/api/admin/supprimer-client',{id:c.id});DATA.clients=DATA.clients.filter(x=>x.id!==c.id);aller('clients');};
+  if($('#h-add'))$('#h-add').onclick=async()=>{const t=$('#h-txt').value.trim();if(!t)return;const j=await api('/api/admin/client',{client:{id:c.id},ajoutHistorique:t});const i=DATA.clients.findIndex(x=>x.id===c.id);DATA.clients[i]=j.client;ficheClient();};}
+
+// ---------------- Tarifs ----------------
+function tarifs(){const g=JSON.parse(JSON.stringify(DATA.grille)),e=DATA.entreprise,V=DATA.vitres,B=DATA.besoins;
+  const ex=()=>{const lav=Math.max(g.lavage.minimum,4*g.lavage.prix.baie),hl=(g.lavage.installation+4*g.lavage.minutes.baie)/60,film=Math.max(g.film.minimum,16*g.film.m2.chaleur),hf=(g.film.installation+16*g.film.minutesM2)/60;
+    return `Exemples : 4 baies vitrées en lavage = <b>${eur(lav)}</b> (≈ ${duree(Math.round(hl*60))}, soit ${eur(lav/hl)} de l'heure) · 4 baies en film anti-chaleur (16 m²) = <b>${eur(film)}</b> (≈ ${duree(Math.round(hf*60))}).`;};
+  $('#main').innerHTML=`<h1>Tarifs</h1><p class="sub">Ces prix servent à calculer les brouillons de devis. Le client ne voit que ton devis final. Repère : environ 50 € de l'heure.</p>
+  <div class="card"><p id="ex" class="sub" style="color:#fff"></p></div>
+  <div class="grid2"><div class="card"><h2>Lavage de vitres</h2><div class="tarif"><span class="h">Type (int. + ext.)</span><span class="h">Prix €</span><span class="h">Minutes</span>
+    ${Object.keys(g.lavage.prix).map(k=>`<span>${esc(V[k]?.nom||k)}</span><input type="number" step="0.5" data-lp="${k}" value="${g.lavage.prix[k]}"><input type="number" step="1" data-lm="${k}" value="${g.lavage.minutes[k]}">`).join('')}</div>
+    <div class="row"><div><label class="f" for="l-min">Minimum par passage (€)</label><input type="number" id="l-min" value="${g.lavage.minimum}"></div><div><label class="f" for="l-inst">Mise en place (min)</label><input type="number" id="l-inst" value="${g.lavage.installation}"></div></div>
+    <div class="row"><div><label class="f" for="l-ext">Coef. extérieur seul</label><input type="number" step="0.05" id="l-ext" value="${g.lavage.extSeul}"></div><div><label class="f" for="l-car">Coef. petits carreaux</label><input type="number" step="0.05" id="l-car" value="${g.lavage.carreaux}"></div></div>
+    <p class="f" style="margin-top:14px">Remise formule régulière (%)</p><div class="row">${[['1m','Mensuel'],['2m','2 mois'],['3m','3 mois']].map(([k,l])=>`<div><label class="f" for="r-${k}">${l}</label><input type="number" id="r-${k}" value="${Math.round(g.lavage.remise[k]*100)}"></div>`).join('')}</div></div>
+  <div class="card"><h2>Pose de film</h2><div class="tarif"><span class="h">Film</span><span class="h">€ / m² posé</span><span></span>
+    ${Object.keys(g.film.m2).map(k=>`<span>${esc(B[k]||k)}</span><input type="number" step="1" data-fm="${k}" value="${g.film.m2[k]}"><span></span>`).join('')}</div>
+    <div class="row"><div><label class="f" for="f-min">Minimum de chantier (€)</label><input type="number" id="f-min" value="${g.film.minimum}"></div><div><label class="f" for="f-m2">Minutes par m²</label><input type="number" id="f-m2" value="${g.film.minutesM2}"></div><div><label class="f" for="f-inst">Mise en place (min)</label><input type="number" id="f-inst" value="${g.film.installation}"></div></div>
+    <p class="hint">Repère prix fournisseur : film anti-chaleur 10 à 30 €/m², céramique jusqu'à 60 €/m². Mets à jour quand tu as tes prix pro.</p></div></div>
+  <div class="card"><h2>Mentions du devis</h2><label class="f" for="e-ass">Assurance (obligatoire à afficher dès que souscrite)</label><input type="text" id="e-ass" value="${esc(e.assurance||'')}" placeholder="RC Pro : assureur, n° de contrat">
+    <label class="f" for="e-pay">Conditions de paiement</label><input type="text" id="e-pay" value="${esc(e.paiement||'')}">
+    <div class="row"><div><label class="f" for="e-val">Validité du devis (jours)</label><input type="number" id="e-val" value="${e.validiteJours||30}"></div><div></div></div></div>
+  <div class="btns"><button class="btn" id="save">Enregistrer les tarifs</button></div>`;
+  const lire=()=>{$$('[data-lp]').forEach(i=>g.lavage.prix[i.dataset.lp]=+i.value);$$('[data-lm]').forEach(i=>g.lavage.minutes[i.dataset.lm]=+i.value);$$('[data-fm]').forEach(i=>g.film.m2[i.dataset.fm]=+i.value);
+    Object.assign(g.lavage,{minimum:+$('#l-min').value,installation:+$('#l-inst').value,extSeul:+$('#l-ext').value,carreaux:+$('#l-car').value});['1m','2m','3m'].forEach(k=>g.lavage.remise[k]=(+$('#r-'+k).value||0)/100);
+    Object.assign(g.film,{minimum:+$('#f-min').value,minutesM2:+$('#f-m2').value,installation:+$('#f-inst').value});$('#ex').innerHTML=ex();};
+  lire();$$('#main input').forEach(i=>i.oninput=lire);
+  $('#save').onclick=async()=>{lire();const j=await api('/api/admin/grille',{grille:g});DATA.grille=j.grille;const k=await api('/api/admin/entreprise',{entreprise:{assurance:$('#e-ass').value,paiement:$('#e-pay').value,validiteJours:+$('#e-val').value}});DATA.entreprise=k.entreprise;toast('Tarifs enregistrés');};}
+
+addEventListener('visibilitychange',()=>{if(!document.hidden&&TOK&&DATA&&!VUE)charger();});
+TOK?charger():login();
+</script>
+</body>
+</html>

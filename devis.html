@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Votre devis · OBS Habitat</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-400.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-500.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-600.woff) format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-700.woff) format('woff');font-weight:700;font-display:swap}
+:root{--navy:#0a1a33;--blue:#007bff;--blue2:#4da3ff;--ink:#0f1c2e;--text:#3b4859;--muted:#6b7686;--line:#e3e8ef;--ok:#14a36b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;color:var(--text);background:#0a1a33;min-height:100vh}
+.top{background:#061224;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .in{max-width:880px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:44px;display:block}
+.top a{color:#b8c4d6;font-size:14px;text-decoration:none}
+main{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+.banner{border-radius:14px;padding:18px 20px;margin-bottom:18px;color:#fff;background:rgba(0,123,255,.16);border:1px solid rgba(111,177,255,.35)}
+.banner.ok{background:rgba(20,163,107,.16);border-color:rgba(20,163,107,.45)}
+.banner b{color:#fff}
+.paper{background:#fff;border-radius:14px;padding:40px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:2px solid var(--navy);padding-bottom:22px}
+.ph img{height:62px}
+.ph .num{text-align:right}
+.ph h1{font-size:26px;color:var(--navy);letter-spacing:.06em}
+.ph .num div{font-size:14px;color:var(--muted)}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+.parties h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.parties p{font-size:14px;color:var(--ink);line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding:10px 8px;font-weight:600}
+td{padding:12px 8px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tot{display:flex;justify-content:flex-end;margin-top:16px}
+.tot div{min-width:260px;background:#f3f7fc;border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;gap:16px;font-weight:700;color:var(--navy);font-size:18px}
+.tot small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.mentions{margin-top:24px;font-size:13px;color:var(--muted);line-height:1.7}
+.mentions b{color:var(--ink)}
+.note{margin-top:18px;background:#f8fafc;border-left:3px solid var(--blue);padding:12px 16px;font-size:14px;color:var(--ink);white-space:pre-line}
+.accord{margin-top:20px;padding:12px 16px;border:1px dashed var(--ok);border-radius:10px;font-size:14px;color:var(--ink)}
+.actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:10px;border:0;background:var(--blue);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:#0067d8}
+.btn.out{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.btn.out:hover{border-color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.panel{margin-top:22px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:26px;color:#dce4ef}
+.panel h2{color:#fff;font-size:22px;margin-bottom:6px}
+.panel .help{color:#8a99b0;font-size:15px}
+.panel label.f{display:block;font-size:14px;color:#fff;font-weight:500;margin:18px 0 6px}
+.panel input[type=text]{width:100%;height:50px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:16px Inter,sans-serif;padding:0 14px}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue);flex:none}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:16px;scrollbar-width:thin}
+.day{flex:none;width:72px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;padding:10px 4px;text-align:center;cursor:pointer;font:500 13px Inter,sans-serif}
+.day b{display:block;font-size:22px;margin:2px 0}
+.day[aria-pressed=true],.hour[aria-pressed=true]{border-color:var(--blue);background:rgba(0,123,255,.22)}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.hour{height:46px;border-radius:10px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.recap{margin-top:16px;font-size:15px;color:#fff}
+.err{color:#ff8a80;font-size:14px;margin-top:12px;min-height:1px}
+.lien{background:none;border:0;color:#6fb1ff;font:500 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;margin-top:14px}
+.okmark{width:64px;height:64px;border-radius:50%;background:rgba(20,163,107,.2);display:grid;place-items:center;margin-bottom:16px}
+.vide{color:#dce4ef;text-align:center;padding:80px 20px}
+@media (max-width:640px){.paper{padding:22px 18px}.parties{grid-template-columns:1fr;gap:14px}.ph img{height:48px}.ph h1{font-size:20px}th.pu,td.pu{display:none}.tot div{min-width:0;width:100%}}
+@media print{body{background:#fff}.top,.banner,.actions,.panel,.noprint{display:none!important}main{padding:0;max-width:none}.paper{box-shadow:none;border-radius:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a href="/"><img src="/img/logo-obs-habitat.svg" alt="OBS Habitat"></a><a href="https://wa.me/33652117396" target="_blank" rel="noopener">Une question ? WhatsApp</a></div></div>
+<main id="app"><p class="vide">Chargement de votre devis…</p></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=x=>(Math.round(x*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:Number.isInteger(+x)?0:2,maximumFractionDigits:2})+' €';
+const jour=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});};
+const court=s=>{const[y,m,d]=s.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d,12));return{w:t.toLocaleDateString('fr-FR',{weekday:'short',timeZone:'UTC'}),d,m:t.toLocaleDateString('fr-FR',{month:'short',timeZone:'UTC'})};};
+const heure=t=>t.replace(/^0/,'').replace(':00','h').replace(':','h');
+const duree=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?String(m%60).padStart(2,'0'):'');
+const T=new URLSearchParams(location.search).get('t')||'';
+let D=null,J=null,S={nom:'',accord:false,date:'',debut:''};
+
+async function charger(){
+  try{const r=await fetch('/api/devis?t='+encodeURIComponent(T));if(!r.ok)throw 0;D=await r.json();}
+  catch{$('#app').innerHTML='<div class="vide"><h2 style="color:#fff;margin-bottom:10px">Devis introuvable</h2><p>Le lien est peut-être incomplet. Écrivez-nous sur WhatsApp au 06 52 11 73 96 ou à contact@obshabitat.fr.</p></div>';return;}
+  S.nom=`${D.client.prenom||''} ${D.client.nom||''}`.trim();rendre();}
+
+function papier(){const e=D.entreprise,c=D.client,total=D.lignes.reduce((t,l)=>t+l.qte*l.pu,0);
+  return `<article class="paper">
+  <div class="ph"><img src="/img/logo-obs-habitat-navy.svg" alt="OBS Habitat"><div class="num"><h1>DEVIS</h1><div>N° ${esc(D.num)}</div><div>Établi le ${jour(D.date)}</div><div>Valable jusqu'au ${jour(D.validite)}</div></div></div>
+  <div class="parties"><div><h3>Entreprise</h3><p><b>${esc(e.nom)}</b><br>${esc(e.titulaire)}<br>${esc(e.adresse)}<br>SIRET ${esc(e.siret)}<br>${esc(e.tel)} · ${esc(e.mail)}</p></div>
+  <div><h3>Client</h3><p><b>${esc(`${c.prenom||''} ${c.nom||''}`.trim())}</b><br>${esc(c.adresse||'')}${c.adresse?'<br>':''}${esc(c.cp)} ${esc(c.ville||'')}<br>${esc(c.tel)}<br>${esc(c.email)}</p></div></div>
+  <table><thead><tr><th>Désignation</th><th class="n">Qté</th><th class="n pu">Prix unitaire</th><th class="n">Total</th></tr></thead><tbody>
+  ${D.lignes.map(l=>`<tr><td>${esc(l.lib)}</td><td class="n">${String(l.qte).replace('.',',')} ${esc(l.unite==='u'?'':l.unite)}</td><td class="n pu">${l.pu===0?'Offert':eur(l.pu)}</td><td class="n">${l.qte*l.pu===0?'Offert':eur(l.qte*l.pu)}</td></tr>`).join('')}
+  </tbody></table>
+  <div class="tot"><div><span>Total<small>${esc(e.tva)}</small></span><span>${eur(total)}</span></div></div>
+  ${D.note?`<div class="note">${esc(D.note)}</div>`:''}
+  <div class="mentions"><b>Durée estimée de l'intervention :</b> ${duree(D.duree)}<br><b>Conditions de paiement :</b> ${esc(e.paiement)}<br>${e.assurance?`<b>Assurance :</b> ${esc(e.assurance)}<br>`:''}Devis gratuit. ${esc(e.tva)}.</div>
+  ${D.acceptation?`<div class="accord">Bon pour accord : devis accepté en ligne par <b>${esc(D.acceptation.nom)}</b> le ${new Date(D.acceptation.le).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Paris'})}.</div>`:''}
+  </article>`;}
+
+function rendre(){let ban='',panel='';
+  const expire=D.validite&&new Date().toISOString().slice(0,10)>D.validite&&!D.acceptation;
+  if(D.statut==='reserve'&&D.rdv)ban=`<div class="banner ok">Rendez-vous réservé le <b>${jour(D.rdv.date)} à ${heure(D.rdv.debut)}</b>. Kamel vous confirme le passage sur WhatsApp.</div>`;
+  else if(D.statut==='accepte')ban=`<div class="banner ok">Devis accepté. Choisissez votre date d'intervention ci-dessous.</div>`;
+  else if(D.statut==='termine')ban=`<div class="banner ok">Intervention réalisée. Merci pour votre confiance !</div>`;
+  else if(['annule','refuse'].includes(D.statut))ban=`<div class="banner">Ce devis n'est plus actif. Une question ? WhatsApp au 06 52 11 73 96.</div>`;
+  else if(expire)ban=`<div class="banner">Ce devis a expiré le ${jour(D.validite)}. Écrivez-nous pour le mettre à jour.</div>`;
+  const peutAccepter=!expire&&D.statut==='devis_envoye',peutReserver=D.statut==='accepte';
+  $('#app').innerHTML=ban+papier()+`<div class="actions">${peutAccepter?'<button class="btn" id="go">Accepter et choisir ma date</button>':''}${peutReserver?'<button class="btn" id="go">Choisir ma date</button>':''}<button class="btn out" onclick="print()">Imprimer / PDF</button></div><div id="panel"></div>`;
+  const go=$('#go');if(go)go.onclick=()=>{go.remove();peutReserver?dates():accord();};}
+
+function accord(){$('#panel').innerHTML=`<section class="panel"><h2>1. Bon pour accord</h2><p class="help">Indiquez votre nom pour accepter ce devis.</p>
+  <label class="f" for="nom">Nom et prénom</label><input type="text" id="nom" value="${esc(S.nom)}" autocomplete="name">
+  <label class="chk"><input type="checkbox" id="acc" ${S.accord?'checked':''}><span>J'ai lu et j'accepte ce devis (${eur(D.lignes.reduce((t,l)=>t+l.qte*l.pu,0))}).</span></label>
+  <p class="err" id="err"></p><div class="actions"><button class="btn" id="suite">Continuer : choisir ma date</button></div></section>`;
+  $('#panel').scrollIntoView({behavior:'smooth',block:'start'});
+  $('#suite').onclick=()=>{S.nom=$('#nom').value.trim();S.accord=$('#acc').checked;if(!S.nom||!S.accord){$('#err').textContent='Indiquez votre nom et cochez la case pour accepter.';return;}dates();};}
+
+async function dates(){$('#panel').innerHTML=`<section class="panel"><h2>${D.statut==='accepte'?'Choisissez votre date':'2. Choisissez votre date'}</h2><p class="help">Durée estimée : ${duree(D.duree)}. Les créneaux affichés sont ceux encore libres.</p><div id="cal"><p class="help" style="margin-top:16px">Chargement des créneaux…</p></div></section>`;
+  $('#panel').scrollIntoView({behavior:'smooth',block:'start'});
+  try{const r=await fetch('/api/creneaux?t='+encodeURIComponent(T));J=(await r.json()).jours||[];}catch{J=[];}
+  if(J.length&&!S.date)S.date=J[0].date;cal();}
+
+function cal(){const j=J.find(x=>x.date===S.date);
+  $('#cal').innerHTML=!J.length?`<p class="help" style="margin-top:16px">Aucun créneau libre en ligne pour le moment.</p>${D.statut==='devis_envoye'?'<div class="actions"><button class="btn" id="sans">Accepter le devis, on fixe la date ensemble</button></div>':''}`:
+  `<div class="days">${J.map(x=>{const c=court(x.date);return`<button class="day" data-d="${x.date}" aria-pressed="${x.date===S.date}"><small>${c.w}</small><b>${c.d}</b><small>${c.m}</small></button>`;}).join('')}</div>
+  <p class="help">${S.date?jour(S.date):''}</p><div class="hours">${(j?j.heures:[]).map(h=>`<button class="hour" data-h="${h}" aria-pressed="${h===S.debut}">${heure(h)}</button>`).join('')}</div>
+  ${S.debut?`<p class="recap">Rendez-vous le <b>${jour(S.date)} à ${heure(S.debut)}</b>.</p>`:''}
+  <p class="err" id="err"></p><div class="actions"><button class="btn" id="ok" ${S.debut?'':'disabled'}>Confirmer mon rendez-vous</button></div>${D.statut==='devis_envoye'?'<button class="lien" id="sans">Aucune date ne me convient : accepter le devis et fixer la date ensemble</button>':''}`;
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.date=b.dataset.d;S.debut='';cal();});
+  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{S.debut=b.dataset.h;cal();});
+  const ok=$('#ok');if(ok)ok.onclick=()=>envoyer(true);const sans=$('#sans');if(sans)sans.onclick=()=>envoyer(false);}
+
+async function envoyer(avecDate){const b={t:T,nom:S.nom||`${D.client.prenom||''} ${D.client.nom||''}`.trim(),accord:true};if(avecDate){b.date=S.date;b.debut=S.debut;}
+  document.querySelectorAll('#panel .btn').forEach(x=>x.disabled=true);
+  let r,j;try{r=await fetch('/api/accepter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});j=await r.json();}catch{}
+  if(!r||!r.ok){const m=j?.error==='creneau'?'Ce créneau vient d\'être pris. Choisissez-en un autre.':j?.error==='expire'?'Ce devis a expiré.':'L\'envoi n\'a pas fonctionné. Réessayez ou écrivez-nous sur WhatsApp.';
+    if(j?.error==='creneau'){S.debut='';await dates();}const e=$('#err');if(e)e.textContent=m;document.querySelectorAll('#panel .btn').forEach(x=>x.disabled=false);return;}
+  D.statut=j.statut;D.rdv=j.rdv;D.acceptation=D.acceptation||{nom:b.nom,le:new Date().toISOString()};rendre();
+  $('#panel').innerHTML=`<section class="panel"><div class="okmark"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#14a36b" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg></div><h2>${j.rdv?'C\'est réservé !':'Merci, devis accepté !'}</h2><p class="help" style="color:#dce4ef">${j.rdv?`On passe le <b>${jour(j.rdv.date)} à ${heure(j.rdv.debut)}</b>. Vous recevez un e-mail de confirmation, et Kamel vous confirme sur WhatsApp.`:'On revient vers vous très vite pour fixer la date.'}</p></section>`;
+  $('#panel').scrollIntoView({behavior:'smooth',block:'start'});}
+charger();
+</script>
+</body>
+</html>

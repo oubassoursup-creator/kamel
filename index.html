@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBS Habitat · Films pour vitrage et lavage de vitres à Rouen</title>
+<meta name="description" content="Pose de films pour vitrage (anti-chaleur, vis-à-vis, sécurité, UV, déco) et lavage de vitres à Rouen et dans toute la Normandie. Estimation en 1 minute, déplacement offert jusqu'à 60 km de Rouen.">
+<meta name="theme-color" content="#0a1a33">
+<!-- Aperçu des liens (WhatsApp, Instagram, Facebook). Si ton nom de domaine n'est pas obshabitat.fr, remplace-le dans les 2 lignes og:url et og:image. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="OBS Habitat">
+<meta property="og:title" content="OBS Habitat · Films pour vitrage et lavage de vitres">
+<meta property="og:description" content="Anti-chaleur, vis-à-vis, sécurité, lavage de vitres. Rouen et toute la Normandie. Estimation en 1 minute.">
+<meta property="og:url" content="https://obshabitat.fr/">
+<meta property="og:image" content="https://obshabitat.fr/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff" href="fonts/inter-400.woff" crossorigin>
+<style>
+/* Polices hébergées avec le site (aucun appel à Google) */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff) format('woff')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-700.woff) format('woff')}
+/* Structure calquée sur luxewindowfilm.com, aux couleurs OBS Habitat.
+   Police du site : une seule variable (--font) à changer quand Kamel aura choisi la sienne. */
+:root{color-scheme:dark;--font:'Inter',system-ui,-apple-system,sans-serif;--navy:#0b1e3b;--navy2:#132a50;--blue:#007bff;--blued:#0067d8;--blue2:#4da3ff;--ink:#ffffff;--text:#b8c4d6;--muted:#8a99b0;--line:rgba(255,255,255,.1);--bg:#0a1a33;--bg2:#0d2244;--tint:rgba(0,123,255,.16);--card:rgba(255,255,255,.045);--cardb:rgba(255,255,255,.1);--r:14px;--w:1200px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:16px/1.65 var(--font);color:var(--text);background:#fff;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--font);color:var(--ink);margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:24px}
+.sec{padding-block:96px}
+.sec.alt{background:var(--bg2)}
+@media (max-width:760px){.sec{padding-block:64px}.wrap{padding-inline:20px}}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.h2{font-size:40px;line-height:1.15;font-weight:700}
+.lead{font-size:17px;color:var(--text);max-width:620px;margin-top:16px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+@media (max-width:760px){.h2{font-size:30px}}
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:8px;font-weight:600;font-size:15px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{background:var(--blued);border-color:var(--blued)}
+.btn.out{background:transparent;color:var(--ink);border-color:#c9d3e0}.btn.out:hover{border-color:var(--ink)}
+.btn.outw{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.btn.outw:hover{border-color:#fff}
+.btn.sm{height:44px;padding:0 18px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.center .btns{justify-content:center}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* barre du haut */
+.top{background:var(--navy);color:#c6d2e3;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;gap:16px;height:40px;align-items:center}
+.top span{display:flex;gap:8px;align-items:center}.top .ico{width:16px;height:16px;color:#6fb1ff}
+@media (max-width:760px){.top .hide-m{display:none}.top .wrap{justify-content:center}}
+/* en-tête */
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo img{height:30px;width:auto}
+.logo span{font:700 24px/1 Montserrat,sans-serif;letter-spacing:-.01em;color:var(--ink);transform:translateY(1px)}
+.logo.light span{color:#fff}
+nav.main{display:flex;align-items:center;gap:30px}
+nav.main>a,nav.main>.dd>button{font-size:15px;font-weight:500;color:var(--ink);background:none;border:0;padding:8px 0;cursor:pointer;display:flex;align-items:center;gap:6px}
+nav.main>a:hover,nav.main>.dd>button:hover{color:var(--blue)}
+.dd>button .ico{width:16px;height:16px;transition:transform .2s}
+.dd.open>button .ico{transform:rotate(180deg)}
+.hbtns{display:flex;gap:10px;align-items:center}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;place-items:center}
+@media (max-width:1080px){nav.main,.hbtns .call{display:none}.burger{display:grid}}
+@media (max-width:480px){header .wrap{gap:10px}.hbtns{gap:8px}.hbtns .btn{height:40px;padding:0 12px;font-size:13px}.burger{width:40px;height:40px}header .logo img{height:24px}header .logo span{font-size:19px}}
+/* menu Services (méga-panneau) */
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 30px 60px rgba(11,30,59,.12);display:none}
+.dd.open .mega{display:block}
+.dd{height:76px;display:flex;align-items:center}
+.mega:before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}
+header .mega .wrap{display:grid;grid-template-columns:300px 1fr;gap:48px;padding-block:40px;height:auto;align-items:start}
+.mega h3{font-size:24px;line-height:1.25;margin-bottom:10px}
+.mega p{font-size:15px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mcard{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:12px;border:1px solid var(--line);transition:border-color .2s,background .2s;text-align:left;background:#fff;cursor:pointer}
+.mcard:hover{border-color:var(--blue);background:#f8fbff}
+.mcard b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.mcard small{display:block;font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.bub{width:44px;height:44px;border-radius:10px;background:var(--tint);color:var(--blue);display:grid;place-items:center;flex:none}
+/* menu mobile */
+.drawer{position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;display:none;padding:0 20px 40px}
+.drawer.open{display:block}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.drawer ol{list-style:none;margin:0;padding:0}
+.drawer li>a,.drawer li>button{display:flex;align-items:baseline;gap:16px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;font-size:20px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+.drawer li em{font-style:normal;font-size:13px;color:var(--blue);font-weight:600;width:22px}
+.drawer .subs{padding:4px 0 10px 38px;display:grid;gap:2px;border-bottom:1px solid var(--line)}
+.drawer .subs button{background:none;border:0;padding:8px 0;text-align:left;font-size:16px;color:var(--text);cursor:pointer}
+.drawer .btns{flex-direction:column}.drawer .btns .btn{width:100%}
+.x{width:46px;height:46px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+/* ouverture */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:radial-gradient(70% 90% at 85% 20%,#1d4a8a 0%,rgba(19,42,80,0) 60%),linear-gradient(135deg,#0b1e3b 0%,#102a52 60%,#0b1e3b 100%)}
+.hero .bg img{width:100%;height:100%;object-fit:cover}
+.hero .bg.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,30,59,.94) 0%,rgba(11,30,59,.72) 50%,rgba(11,30,59,.25) 100%)}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:640px;padding-block:96px 120px}
+.hero .eyebrow{color:#6fb1ff}
+.hero h1{color:#fff;font-size:54px;line-height:1.08;font-weight:700;max-width:680px}
+.hero p.intro{color:#c6d2e3;font-size:18px;max-width:560px;margin-top:20px}
+.hmini{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:40px;font-size:14px;color:#c6d2e3}
+.hmini span{display:flex;align-items:center;gap:8px}.hmini .ico{width:18px;height:18px;color:#6fb1ff}
+.hquote{margin-top:28px;max-width:460px;padding:18px 20px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:15px;color:#e3eaf4}
+.cap{position:absolute;right:24px;bottom:84px;font-size:12px;color:#c6d2e3;background:rgba(11,30,59,.55);padding:6px 10px;border-radius:6px}
+@media (max-width:760px){.hero .wrap{min-height:0;padding-block:64px 96px}.hero h1{font-size:36px}.hero p.intro{font-size:16px}.cap{display:none}}
+/* bandeau chiffres */
+.statbar{position:relative;z-index:2;margin-top:-56px}
+.statbar .box{background:#fff;border-radius:var(--r);box-shadow:0 20px 50px rgba(11,30,59,.12);display:grid;grid-template-columns:repeat(4,1fr)}
+.statbar .it{padding:28px 26px}
+.statbar .it+.it{border-left:1px solid var(--line)}
+.statbar b{display:block;font-size:30px;line-height:1.1;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.statbar span{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.statbar .box{grid-template-columns:1fr 1fr}.statbar .it:nth-child(3){border-left:0}.statbar .it:nth-child(n+3){border-top:1px solid var(--line)}}
+.statbar span{display:block;max-width:24ch;line-height:1.4;margin-top:4px}
+@media (max-width:420px){.statbar .it{padding:18px 14px}.statbar b{font-size:24px}.statbar span{font-size:12.5px;line-height:1.35}}
+/* cartes */
+.grid{display:grid;gap:24px;margin-top:48px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.g4,.g3{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card .bub{margin-bottom:20px}
+.card h3{font-size:19px;line-height:1.3;font-weight:600;margin-bottom:8px}
+.card p{font-size:15px}
+.alt .card{border-color:transparent;box-shadow:0 1px 2px rgba(11,30,59,.04)}
+/* bande résultats (image + chiffres) */
+.band{background:var(--navy);color:#c6d2e3}
+.band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.band h2{color:#fff}
+.band .pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4}
+.badge{position:absolute;left:18px;top:18px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;display:flex;align-items:center;gap:8px}
+.pic .badge .ico,.badge .ico{width:16px;height:16px;stroke-width:1.7;color:var(--blue)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.nums div{border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+.nums b{display:block;color:#fff;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.nums span{font-size:14px}
+.band .note{font-size:13px;color:#8d9bb2;margin-top:16px}
+@media (max-width:900px){.band .wrap{grid-template-columns:1fr;gap:40px}}
+@media (max-width:420px){.nums b{font-size:26px}}
+/* photos et emplacements */
+.pic{background:#e9eef5;position:relative;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.pic img.ok{opacity:1}
+.pic.none{display:grid;place-items:center;color:#9aa8bb;background:linear-gradient(160deg,#eef3f9,#dde6f1)}
+.pic.none .ico{width:40px;height:40px;stroke-width:1.3}
+.band .pic.none{background:linear-gradient(160deg,#17345f,#0f2547);color:#4d6d9a}
+/* bandeau d'appel */
+.ctastrip{margin-top:48px;background:var(--navy);border-radius:var(--r);padding:36px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;color:#c6d2e3}
+.ctastrip h3{color:#fff;font-size:24px;margin-bottom:4px}
+.ctastrip .btns{margin-top:0}
+/* solutions */
+.sgrid .scard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;transition:box-shadow .25s,transform .25s}
+.sgrid .scard:hover{box-shadow:0 18px 40px rgba(11,30,59,.1);transform:translateY(-3px)}
+.scard .pic{aspect-ratio:16/10}
+.scard .body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.scard h3{font-size:19px;font-weight:600}
+.scard p{font-size:15px;flex:1}
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;font-size:15px;margin-top:8px}
+.more .ico{width:18px;height:18px}
+.unsure{margin-top:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:28px 32px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.unsure b{color:var(--ink);font-size:18px}
+.unsure .btns{margin-top:0}
+/* lavage */
+.split2{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.split2 .pic{border-radius:var(--r);aspect-ratio:4/4.4}
+@media (max-width:900px){.split2{grid-template-columns:1fr;gap:40px}.split2 .pic{aspect-ratio:16/10}}
+.formules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.formules div{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.formules b{display:block;color:var(--ink);font-weight:600}
+.formules span{font-size:14px;color:var(--muted)}
+.inclus{margin-top:16px;display:flex;gap:14px;padding:18px;border-radius:12px;background:var(--tint);color:var(--ink);font-size:15px}
+.inclus .ico{color:var(--blue);margin-top:2px}
+/* carrousels */
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.arrows{display:flex;align-items:center;gap:10px}
+.arrows .count{font-size:14px;font-weight:600;color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums}
+.arr{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.arr:hover{border-color:var(--ink)}.arr:disabled{opacity:.35;cursor:default}
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:40px;padding-bottom:6px}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:none;scroll-snap-align:start;width:calc((100% - 48px)/3)}
+@media (max-width:1000px){.track>*{width:calc((100% - 24px)/2)}}
+@media (max-width:620px){.track>*{width:86%}}
+.cs{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cs .pic{aspect-ratio:4/3}
+.cs .body{padding:22px}
+.cs .tags{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.cs .tags b{color:var(--blue);font-weight:600}
+.cs h3{font-size:18px;font-weight:600;margin:8px 0 6px}
+.cs .done{display:inline-block;margin-top:14px;font-size:11px;font-weight:600;letter-spacing:.1em;color:#13804b;background:#e8f6ee;padding:5px 9px;border-radius:999px}
+.empty{margin-top:40px;border:1px dashed #c9d3e0;border-radius:var(--r);padding:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:#fff}
+.empty b{display:block;color:var(--ink);font-size:18px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
+.stars{color:#f5b301;letter-spacing:2px;font-size:16px}
+.rv .who{font-size:14px;color:var(--muted)}.rv .who b{color:var(--ink);font-weight:600;display:block}
+.rating{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink)}
+/* défilé de lieux */
+.marq{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:#fff}
+.marq p{text-align:center;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.mrow{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite}
+.mrow span{font-size:20px;font-weight:600;color:#9aa8bb;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* pourquoi nous */
+.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;margin-top:48px}
+.why .pic{border-radius:var(--r);aspect-ratio:4/5;position:sticky;top:110px}
+.why .pic .b2{top:auto;bottom:18px}
+.why .grid{margin-top:0;grid-template-columns:1fr 1fr}
+@media (max-width:900px){.why{grid-template-columns:1fr}.why .pic{position:relative;top:0;aspect-ratio:16/10}}
+@media (max-width:620px){.why .grid{grid-template-columns:1fr}}
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;counter-reset:s}
+.step{position:relative;padding-top:8px}
+.step .n{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px;position:relative;z-index:1}
+.step:not(:last-child):after{content:"";position:absolute;left:64px;right:-16px;top:36px;border-top:2px dashed #c9d3e0}
+.step h3{font-size:19px;font-weight:600;margin:20px 0 8px}
+.step p{font-size:15px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(2):after{display:none}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.step:after{display:none}}
+/* appel final */
+.final{background:var(--navy);text-align:center;color:#c6d2e3}
+.final h2{color:#fff}
+/* zone */
+.towns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.towns span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-size:15px;color:var(--ink);font-weight:500}
+/* questions */
+.faq{max-width:860px;margin:48px auto 0}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px}
+summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;font-weight:600;color:var(--ink);font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .ico{color:var(--blue);transition:transform .2s}
+details[open] summary .ico{transform:rotate(45deg)}
+details p{padding:0 24px 22px}
+.faqmore{text-align:center;margin-top:24px}.faqmore a{color:var(--blue);font-weight:600}
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
+.opts{display:grid;gap:12px;margin-top:32px}
+.opt{display:flex;gap:16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.opt b{display:block;color:var(--ink)}.opt span{font-size:14px;color:var(--muted)}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;box-shadow:0 20px 50px rgba(11,30,59,.06)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fields .full{grid-column:1/-1}
+@media (max-width:560px){.fields{grid-template-columns:1fr}.form{padding:22px}}
+.fl label{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.fl input,.fl textarea{width:100%;height:50px;border:1px solid #d3dbe6;border-radius:8px;padding:0 14px;font:16px var(--font);color:var(--ink);background:#fff}
+.fl textarea{height:110px;padding:12px 14px;resize:vertical}
+.fl input:focus,.fl textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,123,255,.15)}
+.err{color:#d93025;font-size:14px;margin-top:10px;min-height:1px}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+/* pied de page */
+footer{background:#081629;color:#9fb0c6;padding-top:72px;font-size:15px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.fcols h4{color:#fff;font-size:16px;font-weight:600;margin-bottom:16px}
+.fcols a,.fcols li{display:block;padding:4px 0}.fcols a.logo{display:flex;padding:0}.fcols a:hover{color:#fff}
+.fcols ul{list-style:none;margin:0;padding:0}
+.fcols p{margin-top:16px;max-width:300px}
+.fbot{border-top:1px solid rgba(255,255,255,.1);margin-top:56px;padding-block:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px}
+.fbot nav{display:flex;gap:20px}
+@media (max-width:900px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+/* éléments flottants */
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.chat{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:600;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.chat .ico{width:22px;height:22px}
+.totop{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(11,30,59,.12);color:var(--ink)}
+@media (max-width:560px){.chat span{display:none}.chat{width:56px;padding:0;justify-content:center}}
+/* pages en surimpression (services, questionnaire) */
+.view{position:fixed;inset:0;z-index:70;background:#fff;overflow:auto;display:none}
+.view.open{display:block}
+.vbar{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.vbar .wrap{display:flex;justify-content:space-between;align-items:center;height:76px;gap:16px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:12px}.crumb a{color:var(--blue)}
+.svhero{background:var(--navy);color:#c6d2e3;padding-block:64px}
+.svhero h1{color:#fff;font-size:44px;line-height:1.1}
+.svhero .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.svhero .pic{border-radius:var(--r);aspect-ratio:4/3}
+.svhero .pic.none{background:linear-gradient(160deg,#17345f,#0f2547);color:#4d6d9a}
+@media (max-width:900px){.svhero .grid2{grid-template-columns:1fr}.svhero h1{font-size:32px}}
+.checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.checks .ico{color:var(--blue);width:20px;height:20px;margin-top:3px}
+/* questionnaire */
+.quiz{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+.qtop{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:500}
+.prog{height:6px;border-radius:3px;background:var(--line);margin:12px 0 36px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:3px;transition:width .3s}
+.quiz h2{font-size:30px;line-height:1.2}
+.quiz .help{margin-top:8px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+.tiles.t3{grid-template-columns:repeat(3,1fr)}
+.tiles.t4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:620px){.tiles.t3,.tiles.t4{grid-template-columns:1fr 1fr}}
+.tile{display:flex;align-items:center;gap:14px;padding:18px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;font-weight:600;color:var(--ink);transition:border-color .15s,background .15s}
+.tile small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.tile:hover{border-color:#9cc8ff}
+.tile[aria-pressed=true]{border-color:var(--blue);background:#f2f8ff;box-shadow:inset 0 0 0 1px var(--blue)}
+.tile .bub{width:40px;height:40px}
+.tile.c{flex-direction:column;align-items:flex-start;gap:4px}
+.tile.cc{position:relative;justify-content:center;align-items:center;text-align:center;min-height:104px;padding:42px 10px 16px}
+.tile.cc>span:last-child{min-width:0;overflow-wrap:break-word;hyphens:manual;line-height:1.3;font-size:15px}
+@media (max-width:420px){.tile.cc{min-height:96px;padding:40px 8px 14px}.tile.cc>span:last-child{font-size:14px}}
+.tile.cc .bub{position:absolute;top:9px;left:9px;width:26px;height:26px;border-radius:7px}
+.tile.cc .bub .ico{width:15px;height:15px}
+.cnt{display:grid;gap:10px;margin-top:22px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px 12px 18px;border:1.5px solid var(--line);border-radius:12px}
+.crow b{display:block;color:var(--ink);font-weight:600}
+.crow small{font-size:13px;color:var(--muted)}
+.crow.on{border-color:var(--blue)}
+.pico{width:64px;height:45px;flex:none;stroke:#4da3ff;fill:rgba(77,163,255,.18);stroke-width:1.4}
+.pico .sol{stroke:rgba(255,255,255,.25);stroke-width:1}
+.crow{grid-template-columns:auto minmax(0,1fr) auto}
+@media (max-width:420px){.pico{width:48px;height:34px}.crow{gap:10px;padding-left:12px}}
+.apartir{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:#dce8f7;background:rgba(0,123,255,.14);border:1px solid rgba(111,177,255,.35);border-radius:10px;padding:10px 14px}
+.apartir b{color:#fff}
+.apartir .ico{width:18px;height:18px;color:#6fb1ff;flex:none}
+.apartir.big{font-size:15px;margin-top:18px}
+.chk{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.chk b{display:block;font-weight:600;color:var(--ink)}.chk small{font-size:13px;color:var(--muted)}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:24px}
+.ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(10,26,51,.75);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.ph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-style:dashed;cursor:pointer;color:#6fb1ff;font-weight:600;font-size:14px}
+.ph.add .ico{width:26px;height:26px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.step button:hover{border-color:var(--blue)}
+.step input{width:58px;height:40px;text-align:center;font:inherit;font-weight:700;font-size:17px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ctot{margin-top:14px;font-weight:600;color:var(--ink)}
+.ctot span{font-weight:400;color:var(--muted)}
+@media (max-width:420px){.crow{padding:10px 10px 10px 14px;gap:10px}.step button{width:36px;height:36px}.step input{width:48px;height:36px}}
+.devis{display:grid;gap:16px;margin-top:28px}
+.dbloc{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.dhead{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dhead h3{margin:0;font-size:19px;color:var(--ink)}
+.dhead small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.dbody{padding:6px 20px 18px}
+.dl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dl:last-child{border-bottom:0}
+.dl>div{min-width:0;flex:1 1 220px}
+.dl b{color:var(--ink)}
+.dl .px{font-weight:700;color:var(--ink);white-space:nowrap;text-align:right}
+.dl .px.off{color:#6ee7a0}
+.dl small{display:block;font-size:13px;color:var(--muted)}
+.dl.tot{border-bottom:0;padding-top:16px}
+.dl.tot .px{font-size:22px}
+.dnote{font-size:13px;color:var(--muted);margin-top:4px}
+.dl .st{display:table;margin-top:6px}
+.qlabel{font-weight:600;color:var(--ink);margin-top:32px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.res{display:grid;gap:12px;margin-top:28px}
+.ritem{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;gap:14px}
+.ritem b{color:var(--ink)}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin-top:6px}
+.st.ok{background:#e8f6ee;color:#13804b}.st.warn{background:#fff4e0;color:#a35c00}
+.est{margin-top:20px;border-radius:var(--r);background:var(--navy);color:#c6d2e3;padding:28px}
+.est .line{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.est .line:last-of-type{border-bottom:0}
+.est b{color:#fff;font-size:22px;font-weight:700}
+.est .note{font-size:13px;color:#8d9bb2;margin-top:12px}
+.days{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-top:20px;scrollbar-width:thin}
+.day{flex:none;width:84px;padding:12px 0;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:center;color:var(--ink)}
+.day small{display:block;font-size:12px;color:var(--muted);text-transform:capitalize}
+.day b{font-size:20px}
+.day[aria-pressed=true]{border-color:var(--blue);background:#f2f8ff;box-shadow:inset 0 0 0 1px var(--blue)}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media (max-width:520px){.hours{grid-template-columns:repeat(3,1fr)}}
+.hour{height:48px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:600;color:var(--ink)}
+.hour[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.fiche{white-space:pre-wrap;font:14px/1.6 var(--font);background:var(--bg2);border-radius:12px;padding:18px;color:var(--ink);margin-top:20px}
+.okmark{width:64px;height:64px;border-radius:50%;background:#e8f6ee;color:#13804b;display:grid;place-items:center;margin-bottom:20px}
+
+/* ===== thème sombre : fond bleu nuit, blocs translucides ===== */
+body{background:var(--bg)}
+.sec:not(.alt):not(.band):not(.final){background:radial-gradient(70% 45% at 50% 0%,rgba(0,123,255,.09),transparent 70%)}
+.sec.alt{background:var(--bg2)}
+.eyebrow,.more,.faqmore a,.crumb a,.cs .tags b{color:var(--blue2)}
+.top{background:#061224}
+header{background:rgba(10,26,51,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mega{background:#0d2244;border-bottom-color:var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.mcard,.card,.unsure,.formules div,.cs,.rv,.opt,.form,details,.towns span,.tile,.day,.hour,.ritem,.sgrid .scard{background:var(--card);border-color:var(--cardb);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.alt .card{border-color:var(--cardb);box-shadow:none}
+.mcard:hover{background:rgba(0,123,255,.12);border-color:rgba(77,163,255,.5)}
+.sgrid .scard:hover{box-shadow:0 18px 40px rgba(0,0,0,.35);border-color:rgba(77,163,255,.45)}
+.bub{background:var(--tint);color:var(--blue2)}
+.burger,.x,.arr,.totop{background:rgba(255,255,255,.06);border-color:var(--cardb);color:#fff}
+.drawer,.view{background:var(--bg)}
+.vbar{background:rgba(10,26,51,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn.out{color:#fff;border-color:rgba(255,255,255,.28)}.btn.out:hover{border-color:#fff}
+.pic{background:#13294d}
+.pic.none{background:linear-gradient(160deg,#16325c,#0e2346);color:#4d6d9a}
+.badge{background:rgba(255,255,255,.92);color:#0b1e3b}
+.statbar .box{background:rgba(16,38,74,.72);border:1px solid var(--cardb);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.band{background:radial-gradient(60% 80% at 15% 50%,rgba(0,123,255,.2),transparent 70%),#081a36}
+.final{background:radial-gradient(50% 90% at 50% 0%,rgba(0,123,255,.3),transparent 70%),#081a36}
+.ctastrip,.est{background:linear-gradient(120deg,rgba(0,123,255,.24),rgba(0,123,255,.06));border:1px solid rgba(77,163,255,.3)}
+.empty{background:var(--card);border-color:rgba(255,255,255,.18)}
+.marq{background:transparent;border-color:var(--line)}
+.mrow span{color:rgba(255,255,255,.3)}
+.fl input,.fl textarea{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15);color:#fff}
+.err{color:#ff7a7a}
+.tile:hover{border-color:rgba(77,163,255,.6)}
+.crow,.dbloc{background:var(--card);border-color:var(--cardb);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.crow.on{border-color:var(--blue);background:rgba(0,123,255,.12)}
+.step button,.step input{border-color:var(--cardb);color:#fff;background:rgba(255,255,255,.04)}
+.dhead{background:rgba(0,123,255,.14);border-color:var(--cardb)}
+.dl,.dl.tot{border-color:rgba(255,255,255,.1)}
+.dhead h3,.dl b,.dl .px,.crow b,.ctot{color:#fff}
+.tile[aria-pressed=true],.day[aria-pressed=true]{background:rgba(0,123,255,.2);border-color:var(--blue)}
+.hour[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.inclus{background:rgba(0,123,255,.14);color:#e6eef9}.inclus .ico{color:var(--blue2)}
+.st.ok,.cs .done,.okmark{background:rgba(34,197,94,.15);color:#6ee7a0}
+.st.warn{background:rgba(245,158,11,.15);color:#fbbf5c}
+.fiche{background:rgba(255,255,255,.05);color:#dfe7f2}
+.step:not(:last-child):after{border-top-color:rgba(255,255,255,.18)}
+.prog{background:rgba(255,255,255,.1)}
+footer{background:#061224}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* logo empilé OBS / HABITAT */
+.logo img.stk,header .logo img.stk{height:50px;width:auto}
+.logo img.stk.big{height:72px}
+@media (max-width:760px){.logo img.stk,header .logo img.stk{height:42px}}
+</style>
+</head>
+<body>
+
+<!-- 1. barre du haut -->
+<div class="top"><div class="wrap">
+  <span><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Basé à Rouen, intervention dans toute la Normandie</span>
+  <span class="hide-m"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-c="horaires"></span></span>
+  <span class="hide-m"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Devis gratuit et sans engagement</span>
+</div></div>
+
+<!-- 2. en-tête -->
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="OBS Habitat, accueil"><img class="stk" src="img/logo-obs-habitat.svg" alt="OBS Habitat"></a>
+  <nav class="main" aria-label="Navigation">
+    <a href="#top">Accueil</a>
+    <div class="dd" id="dd"><button type="button" aria-expanded="false" aria-controls="mega">Services<svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mega" id="mega"><div class="wrap">
+        <div><span class="eyebrow">Ce qu'on pose</span><h3>Des solutions pour toutes vos vitres</h3><p>Films pour vitrage et lavage de vitres, pour les particuliers et les pros, partout en Normandie.</p><div class="btns"><button class="btn sm" data-quiz>Devis gratuit</button></div></div>
+        <div class="mgrid" id="mgrid"></div>
+      </div></div>
+    </div>
+    <button type="button" class="lnk" data-service="lavage" style="font-size:15px;font-weight:500;color:var(--ink);background:none;border:0;cursor:pointer">Lavage de vitres</button>
+    <a href="#realisations">Réalisations</a>
+    <a href="#pourquoi-nous">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hbtns">
+    <a class="btn out sm call" data-wa target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+    <button class="btn sm" data-quiz>Devis gratuit</button>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+
+<!-- menu mobile -->
+<div class="drawer" id="drawer" role="dialog" aria-label="Menu">
+  <div class="dh"><a class="logo" href="#top" data-close><img class="stk" src="img/logo-obs-habitat.svg" alt="OBS Habitat"></a><button class="x" data-close aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ol>
+    <li><a href="#top" data-close><em>01</em>Accueil</a></li>
+    <li><button type="button" id="msv"><em>02</em>Services</button><div class="subs" id="msubs"></div></li>
+    <li><button type="button" data-service="lavage"><em>03</em>Lavage de vitres</button></li>
+    <li><a href="#realisations" data-close><em>04</em>Réalisations</a></li>
+    <li><a href="#pourquoi-nous" data-close><em>05</em>À propos</a></li>
+    <li><a href="#contact" data-close><em>06</em>Contact</a></li>
+  </ol>
+  <div class="btns"><button class="btn" data-quiz>Devis gratuit</button><a class="btn out" data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+
+<main id="top">
+
+<!-- 3. ouverture -->
+<section class="hero">
+  <div class="bg ph" id="heroBg"><img src="img/hero.webp" alt="" fetchpriority="high" decoding="async" style="object-position:center 45%"></div>
+  <div class="wrap">
+    <span class="eyebrow">Lavage de vitres · Films pour vitrage</span>
+    <h1>Transformez chaque fenêtre en confort au quotidien</h1>
+    <p class="intro">Des vitres propres et des films qui protègent : pour les maisons, appartements, copropriétés et commerces de Rouen et alentours.</p>
+    <div class="btns"><button class="btn" data-quiz>Devis gratuit</button><button class="btn outw" data-service="lavage">Lavage de vitres</button></div>
+    <div class="hmini">
+      <span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Questionnaire en 1 minute</span>
+      <span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Estimation immédiate</span>
+      <span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>On vous rappelle au créneau choisi</span>
+    </div>
+    <div class="hquote" id="heroQuote" hidden></div>
+  </div>
+  <span class="cap" id="heroCap" hidden></span>
+</section>
+
+<!-- 4. bandeau chiffres -->
+<div class="statbar"><div class="wrap"><div class="box">
+  <div class="it"><b>60 km</b><span>déplacement offert autour de Rouen</span></div>
+  <div class="it"><b>1 seul</b><span>interlocuteur, de l'appel à la pose</span></div>
+  <div class="it"><b>10 ans</b><span>de garantie fabricant, selon le film</span></div>
+  <div class="it"><b>1 mois</b><span>contrôle et nettoyage offerts</span></div>
+</div></div></div>
+
+<!-- 9. lavage de vitres -->
+<section class="sec" id="lavage"><div class="wrap split2">
+  <div>
+    <span class="eyebrow">Lavage de vitres</span>
+    <h2 class="h2">Des vitres impeccables, sans y penser</h2>
+    <p class="lead">Idéal pour maison, appartement, copropriété et commerce. Une seule fois, ou en formule régulière.</p>
+    <p class="apartir big"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>À partir de <b>10 €</b> la fenêtre · <b>45 €</b> minimum par passage, déplacement compris</p>
+    <div class="formules">
+      <div><b>Ponctuel</b><span>Une intervention, quand vous voulez</span></div>
+      <div><b>Tous les mois</b><span>Idéal pour les vitrines</span></div>
+      <div><b>Tous les 2 mois</b><span>Le bon rythme pour une maison</span></div>
+      <div><b>Tous les 3 mois</b><span>Un grand nettoyage par saison</span></div>
+    </div>
+    <div class="inclus"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><div><b>Inclus après chaque pose de film</b><br>On revient au bout d'un mois pour contrôler le film et faire un nettoyage complet de vos vitres. Forfait au mois ou à l'année, comme vous préférez.</div></div>
+    <div class="btns"><button class="btn" data-quiz="lavage">Devis lavage gratuit</button><button class="btn out" data-service="lavage">En savoir plus</button></div>
+  </div>
+  <div class="pic" data-photo="lavage" data-ico="drop"></div>
+</div></section>
+
+<!-- 5. pourquoi un film -->
+<section class="sec"><div class="wrap">
+  <div class="center"><span class="eyebrow">Pourquoi un film ?</span><h2 class="h2">La façon simple d'améliorer vos vitres</h2><p class="lead">Pas besoin de changer vos fenêtres : le film se pose directement sur le verre en place.</p></div>
+  <div class="grid g4" id="whyFilm"></div>
+</div></section>
+
+<!-- 6. bande résultats -->
+<section class="sec band"><div class="wrap">
+  <div class="pic" data-photo="bande" data-ico="window"><span class="badge"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Jusqu'à 10 ans de garantie fabricant</span></div>
+  <div>
+    <span class="eyebrow" style="color:#6fb1ff">Les résultats</span>
+    <h2 class="h2">Une différence visible dès le premier jour</h2>
+    <p class="lead" style="color:#c6d2e3">Une fine couche sur le verre, et la pièce change : moins de chaleur, moins de reflets, des meubles protégés.</p>
+    <div class="nums"><div><b>99 %</b><span>des UV bloqués</span></div><div><b>80 %</b><span>de chaleur solaire en moins</span></div><div><b>Jour 1</b><span>effet immédiat</span></div></div>
+    <p class="note">Jusqu'à, selon le film choisi et votre vitrage.</p>
+    <div class="btns"><button class="btn" data-quiz>Devis gratuit</button><a class="btn outw" href="#realisations">Voir nos réalisations</a></div>
+  </div>
+</div></section>
+
+<!-- 7. avantages -->
+<section class="sec alt"><div class="wrap">
+  <div class="center"><span class="eyebrow">Les avantages</span><h2 class="h2">Ce que le film change chez vous</h2><p class="lead">Une seule pose, plusieurs bénéfices, été comme hiver.</p></div>
+  <div class="grid g3" id="benefits"></div>
+  <div class="ctastrip"><div><h3>Prêt à améliorer vos vitres ?</h3><p>Questionnaire en 2 minutes, devis par e-mail sous 24 h, date réservée en ligne.</p></div><div class="btns"><button class="btn" data-quiz>Devis gratuit</button><a class="btn outw" href="#realisations">Voir nos réalisations</a></div></div>
+</div></section>
+
+<!-- 8. solutions -->
+<section class="sec" id="solutions"><div class="wrap">
+  <div class="center"><span class="eyebrow">Ce qu'on pose</span><h2 class="h2">Nos solutions pour vos vitres</h2><p class="lead">On fournit et on pose des films adaptés à chaque besoin, chez les particuliers comme chez les pros.</p></div>
+  <div class="grid g3 sgrid" id="solGrid"></div>
+  <div class="unsure"><div><b>Vous ne savez pas quel film choisir ?</b><p>Décrivez votre besoin en 2 minutes : on vous conseille le bon film dans votre devis, gratuitement.</p></div><div class="btns"><button class="btn" data-quiz>Devis gratuit</button><a class="btn out" href="#realisations">Voir nos réalisations</a></div></div>
+</div></section>
+
+
+<!-- 10. réalisations -->
+<section class="sec" id="realisations"><div class="wrap">
+  <div class="chead"><div><span class="eyebrow">Nos chantiers</span><h2 class="h2">Nos dernières réalisations</h2><p class="lead">Maisons, appartements et commerces en Normandie.</p></div><div class="arrows" id="csArrows"><span class="count" id="csCount"></span><button class="arr" id="csPrev" aria-label="Précédent"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="arr" id="csNext" aria-label="Suivant"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="track" id="csTrack"></div>
+  <div class="empty" id="csEmpty" hidden><div><b>Nos premiers chantiers arrivent ici</b><p>Photos avant / après, film posé, ville et date.</p></div><button class="btn" data-quiz>Être parmi les premiers</button></div>
+</div></section>
+
+<!-- 11. avis Google -->
+<section class="sec alt" id="avis"><div class="wrap">
+  <div class="chead"><div><span class="eyebrow">Avis Google</span><h2 class="h2">Nos clients en parlent</h2><div class="rating" id="rating" hidden></div></div><div class="arrows" id="rvArrows"><button class="arr" id="rvPrev" aria-label="Précédent"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="arr" id="rvNext" aria-label="Suivant"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="track" id="rvTrack"></div>
+  <div class="empty" id="rvEmpty" hidden><div><b>Les premiers avis arrivent</b><p>Déjà client ? Votre avis nous aide beaucoup.</p></div><a class="btn out" id="rvLeave" target="_blank" rel="noopener">Laisser un avis Google</a></div>
+</div></section>
+
+<!-- 12. défilé -->
+<div class="marq"><p>Pour tous les vitrages</p><div class="mrow" id="mrow"></div></div>
+
+<!-- 13. pourquoi nous -->
+<section class="sec" id="pourquoi-nous"><div class="wrap">
+  <div class="center"><span class="eyebrow">Pourquoi OBS Habitat</span><h2 class="h2">Pour l'habitat, pour l'habitant</h2><p class="lead">Une entreprise familiale, un travail soigné et des conseils honnêtes.</p></div>
+  <div class="why">
+    <div class="pic" data-photo="pose" data-ico="window"><span class="badge"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Entreprise locale</span><span class="badge b2"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Travail soigné</span></div>
+    <div><div class="grid" id="whyUs"></div><div class="btns"><button class="btn" data-quiz>Devis gratuit</button><a class="btn out" href="#comment">Comment ça marche</a></div></div>
+  </div>
+</div></section>
+
+<!-- 14. comment ça marche -->
+<section class="sec alt" id="comment"><div class="wrap">
+  <div class="center"><span class="eyebrow">Comment ça marche</span><h2 class="h2">Simple, du début à la fin</h2></div>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>Questionnaire</h3><p>2 minutes en ligne, photos en option. Pas besoin d'appel.</p></div>
+    <div class="step"><div class="n">02</div><h3>Devis et date</h3><p>Votre devis par e-mail sous 24 h : vous l'acceptez et vous choisissez votre date en ligne.</p></div>
+    <div class="step"><div class="n">03</div><h3>Pose</h3><p>Sans travaux, en quelques heures, chantier laissé propre.</p></div>
+    <div class="step"><div class="n">04</div><h3>Contrôle à 1 mois</h3><p>On vérifie le film et on lave vos vitres. C'est inclus.</p></div>
+  </div>
+  <div class="center"><div class="btns"><button class="btn" data-quiz>Devis gratuit</button></div></div>
+</div></section>
+
+<!-- 15. appel final -->
+<section class="sec final"><div class="wrap center">
+  <span class="eyebrow" style="color:#6fb1ff">On commence ?</span>
+  <h2 class="h2">Demandez votre devis gratuit dès aujourd'hui</h2>
+  <p class="lead" style="color:#c6d2e3">Estimation en 1 minute, sans engagement.</p>
+  <div class="btns"><button class="btn" data-quiz>Devis gratuit</button><a class="btn outw" data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+</div></section>
+
+<!-- 16. zone -->
+<section class="sec"><div class="wrap center">
+  <span class="eyebrow">Zone d'intervention</span>
+  <h2 class="h2">Rouen, Le Havre, Caen et toute la Normandie</h2>
+  <p class="lead">Déplacement offert jusqu'à 60 km de Rouen. Au-delà, les frais de déplacement sont indiqués dans le devis.</p>
+  <div class="towns" id="towns"></div>
+</div></section>
+
+<!-- 17. questions -->
+<section class="sec alt" id="faq"><div class="wrap">
+  <div class="center"><span class="eyebrow">Questions fréquentes</span><h2 class="h2">Une question ? Voici la réponse</h2></div>
+  <div class="faq" id="faqList"></div>
+  <p class="faqmore">Une autre question ? <a href="#contact">Écrivez-nous</a></p>
+</div></section>
+
+<!-- 18. contact -->
+<section class="sec" id="contact"><div class="wrap contact">
+  <div>
+    <span class="eyebrow">Parlons-en</span>
+    <h2 class="h2">Parlez-nous de votre projet</h2>
+    <p class="lead">Une question, une photo de vos fenêtres, un doute sur le bon film : on vous répond.</p>
+    <div class="opts">
+      <a class="opt" data-wa target="_blank" rel="noopener"><span class="bub"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg></span><div><b>WhatsApp · <span data-c="tel"></span></b><span>Écrivez-nous, avec une photo de vos vitres si vous le souhaitez, ou appelez-nous.</span></div></a>
+      <div class="opt"><span class="bub"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Horaires</b><span data-c="horaires"></span></div></div>
+    </div>
+  </div>
+  <form class="form" id="cform" novalidate>
+    <div class="fields">
+      <div class="fl"><label for="c1">Prénom *</label><input id="c1" autocomplete="given-name"></div>
+      <div class="fl"><label for="c2">Nom</label><input id="c2" autocomplete="family-name"></div>
+      <div class="fl"><label for="c3">Téléphone *</label><input id="c3" type="tel" autocomplete="tel"></div>
+      <div class="fl"><label for="c4">Code postal *</label><input id="c4" inputmode="numeric" autocomplete="postal-code"></div>
+      <div class="fl full"><label for="c5">E-mail</label><input id="c5" type="email" autocomplete="email"></div>
+      <div class="fl full"><label for="c6">Message</label><textarea id="c6"></textarea></div>
+    </div>
+    <p class="err" id="cerr" role="alert"></p>
+    <button class="btn" type="submit" style="width:100%;margin-top:8px">Envoyer le message</button>
+    <p class="small">Vos informations servent uniquement à vous recontacter.</p>
+  </form>
+</div></section>
+
+</main>
+
+<!-- 19. pied de page -->
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><a class="logo light" href="#top"><img class="stk big" src="img/logo-obs-habitat.svg" alt="OBS Habitat"></a><p>Pour l'habitat, pour l'habitant. Films pour vitrage et lavage de vitres à Rouen et dans toute la Normandie.</p></div>
+    <div><h4>Services</h4><ul id="fserv"></ul></div>
+    <div><h4>Liens rapides</h4><ul><li><a href="#top">Accueil</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#avis">Avis</a></li><li><a href="#pourquoi-nous">À propos</a></li><li><a href="#contact">Contact</a></li><li><a href="#" data-quiz>Devis gratuit</a></li></ul></div>
+    <div><h4>Horaires</h4><ul><li data-c="horaires"></li><li>Dimanche : fermé</li><li style="margin-top:12px"><a data-wa target="_blank" rel="noopener">WhatsApp : <span data-c="tel"></span></a></li><li><a data-mail><span data-c="mail"></span></a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 OBS Habitat · Rouen</span><nav><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="#contact">Contact</a></nav></div>
+</div></footer>
+
+<!-- 20. éléments flottants -->
+<div class="fab"><button class="totop" id="totop" aria-label="Revenir en haut" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><a class="chat" data-wa target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg><span>Une question ?</span></a></div>
+
+<!-- pages en surimpression -->
+<div class="view" id="view" role="dialog" aria-modal="true">
+  <div class="vbar"><div class="wrap"><a class="logo" href="#top" data-vclose><img class="stk" src="img/logo-obs-habitat.svg" alt="OBS Habitat"></a><button class="x" data-vclose aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+  <div id="vbody"></div>
+</div>
+
+<script>
+/* =================== À REMPLIR AVANT LA MISE EN LIGNE =================== */
+const CONTACT={
+  tel:'06 52 11 73 96',            // numéro pro, affiché sur le site (appel ou WhatsApp)
+  wa:'33652117396',                // WhatsApp au format international, sans + ni espaces
+  waMsg:'Bonjour, je souhaite un renseignement pour mes vitres.', // message déjà écrit quand le client ouvre WhatsApp
+  mail:'contact@obshabitat.fr',    // exemple
+  horaires:'Lun – Sam : 9h – 19h', // exemple
+  avisGoogle:''                    // lien « laisser un avis » de la fiche Google
+  // Les demandes arrivent par l'API du site (/api/demande) : voir le back-office sur /admin
+};
+// Photos : chemin du fichier (ex. 'img/hero.jpg'). Vide = fond neutre.
+const PHOTOS={hero:'img/hero.webp',bande:'img/bande.webp',chaleur:'img/chaleur.webp',visavis:'img/visavis.webp',securite:'img/securite.webp',uv:'img/uv.webp',deco:'img/deco.webp',veranda:'img/veranda.webp',lavage:'img/lavage.webp',pose:'img/pose.webp'};
+// Cadrage de chaque photo dans son emplacement (horizontal vertical)
+const CADRAGE={hero:'center 45%',visavis:'center 72%',veranda:'15% 62%',lavage:'center 60%',uv:'70% center',pose:'40% center'};
+const LEGENDE_HERO=''; // ex. 'Film miroir argent · Maison, Bois-Guillaume'
+// Réalisations : {photo:'img/…', type:'Anti-chaleur', lieu:'Rouen', titre:'…', texte:'…', date:'décembre 2026'}
+const REALISATIONS=[];
+// Avis Google : à recopier tels quels. {nom:'Prénom N.', note:5, texte:'…', detail:'Film miroir · Rouen'}
+const AVIS=[];
+// Les prix des devis se règlent dans le back-office (/admin, onglet Tarifs). Le site n'affiche qu'un « à partir de » pour le lavage.
+/* ======================================================================= */
+
+const I={
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ uv:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>',
+ deco:'<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ window:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 12h16M12 3v18"/>',
+ euro:'<path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/>',
+ clean:'<path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/>',
+ building:'<path d="M4 21V5l8-2v18M12 8h8v13M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01"/>',
+ snow:'<path d="M12 2v20M4 7l16 10M20 7L4 17"/>',
+ leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/>',
+ award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+ heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ flat:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+ shop:'<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/>',
+ both:'<path d="M12 3s5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 5-9 5-9z"/><path d="M3 21h18"/>',
+ q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17v.01"/>'
+};
+const ico=(k,s='')=>`<svg class="ico" viewBox="0 0 24 24" ${s}>${I[k]||''}</svg>`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ----- services ----- */
+const SERVICES={
+ chaleur:{nom:'Films anti-chaleur',court:'Moins de chaleur et d\'éblouissement',carte:'Moins de chaleur et d\'éblouissement, plus d\'économies.',ico:'sun',prix:[85,120],reco:'Film solaire réfléchissant ou neutre',
+  texte:'Le film renvoie une grande partie de la chaleur du soleil avant qu\'elle n\'entre. La pièce reste plus fraîche, la lumière plus douce, et la clim travaille moins.',
+  points:['Jusqu\'à 80 % de chaleur solaire en moins','Moins d\'éblouissement sur les écrans','Versions 2-en-1 qui limitent aussi les pertes en hiver','Clair, neutre ou effet miroir, selon le rendu voulu'],ideal:'Baies plein sud, chambres sous toit, bureaux'},
+ visavis:{nom:'Films vis-à-vis',court:'Voir dehors sans être vu',carte:'Voir dehors sans être vu, avec un film miroir ou dépoli.',ico:'eye',prix:[60,100],reco:'Film miroir sans tain (de jour) ou film dépoli',
+  texte:'Fini les regards depuis la rue ou chez le voisin. Le film miroir vous laisse voir dehors en journée, le film dépoli cache tout en laissant passer la lumière.',
+  points:['Effet miroir côté rue en journée','Dépoli total ou partiel (bandes, bas de vitre)','La lumière naturelle passe toujours','Se retire proprement si vous déménagez'],ideal:'Rez-de-chaussée, salles de bain, bureaux sur rue'},
+ securite:{nom:'Films de sécurité',court:'Le verre tient en cas de choc',carte:'Le verre reste en place en cas de choc ou d\'effraction.',ico:'shield',prix:[100,150],reco:'Film de sécurité transparent',
+  texte:'En cas de choc, le verre reste collé au film au lieu de tomber en éclats. Il protège des blessures et ralentit une tentative d\'effraction.',
+  points:['Le verre reste en place s\'il casse','Retarde les tentatives d\'effraction','Transparent : la vue ne change pas','Bloque aussi les UV'],ideal:'Vitrines, portes vitrées, écoles, maisons'},
+ uv:{nom:'Films anti-UV transparents',court:'Protège sans teinter',carte:'Protège sols et meubles, sans changer la vue.',ico:'uv',prix:[70,100],reco:'Film anti-UV transparent',
+  texte:'Les UV décolorent parquets, canapés et tableaux. Ce film presque invisible en bloque l\'essentiel, sans changer la vue ni la lumière.',
+  points:['Jusqu\'à 99 % des UV bloqués','Quasi invisible','Protège sols, meubles et marchandises','Idéal quand on ne veut pas de teinte'],ideal:'Séjours, vitrines, galeries, musées'},
+ deco:{nom:'Films dépolis et décoratifs',court:'Intimité, style et vitrophanie',carte:'Effet sablé, motifs, logos et vitrophanie.',ico:'deco',prix:[60,100],reco:'Film dépoli ou décoratif',
+  texte:'Effet verre sablé, bandes, motifs, logo ou horaires sur la vitrine : le film décoratif habille vos vitres pour un prix bien plus doux que du verre spécial.',
+  points:['Effet sablé ou dépoli','Motifs, bandes, dégradés','Logos et vitrophanie pour les commerces','Se change facilement'],ideal:'Salles de bain, portes, bureaux, vitrines'},
+ veranda:{nom:'Films pour vérandas',court:'Vérandas et toitures vitrées vivables l\'été',carte:'Vérandas et toits vitrés enfin vivables l\'été.',ico:'home',prix:[85,120],reco:'Film solaire adapté aux toitures vitrées',
+  texte:'Une véranda devient vite une serre en été. Le film solaire posé sur le toit et les côtés la rend utilisable toute l\'année.',
+  points:['Moins de chaleur sous le toit vitré','Moins d\'éblouissement','Protège plantes et meubles des UV','Garde la lumière naturelle'],ideal:'Vérandas, verrières, puits de lumière'}
+};
+const LAVAGE={nom:'Lavage de vitres',court:'Une fois, ou en formule régulière',ico:'drop',
+ texte:'On lave vos vitres dedans et dehors, cadres et rebords compris. Pour une maison, un appartement, une copropriété ou une vitrine.',
+ points:['À partir de 10 € la fenêtre, 45 € minimum par passage (déplacement compris)','Ponctuel, tous les mois, tous les 2 mois ou tous les 3 mois','Forfait au mois ou à l\'année','Après une pose de film : contrôle et nettoyage complet inclus au bout d\'un mois','Produits doux, sans traces'],ideal:'Maisons, appartements, copropriétés, commerces'};
+
+const WHY_FILM=[['window','Sur vos vitres actuelles','Le film se colle sur le verre en place. Rien à démonter, rien à remplacer.'],['euro','Bien moins cher','Une fraction du prix d\'un changement de vitrage, pour un vrai résultat.'],['clean','Sans travaux','Pose propre en quelques heures. Vous restez chez vous.'],['building','Tous les lieux','Maison, appartement, commerce, bureaux ou véranda.']];
+const BENEFITS=[['leaf','Économies et anti-UV','Moins de chaleur l\'été, moins de pertes l\'hiver avec les films 2-en-1. Vos meubles ne jaunissent plus.'],['eye','Intimité et anti-reflets','Vous voyez dehors, on ne vous voit pas. Moins d\'éblouissement sur les écrans.'],['shield','Sécurité renforcée','Le verre reste collé au film en cas de choc ou de tentative d\'effraction.'],['award','Valorise votre bien','Un logement plus confortable et plus économe, qui se vend mieux.'],['sun','Confort toute l\'année','Une température plus stable dans la pièce, été comme hiver.'],['deco','Plus esthétique','Des vitres nettes et uniformes, de l\'intérieur comme de l\'extérieur.']];
+const WHY_US=[['award','Formation en cours','Certification pose de films pour le bâtiment prévue en janvier 2027.'],['check','Travail soigné','Découpes nettes, joints propres, chantier rangé.'],['tag','Prix justes','Un devis clair, sans surprise.'],['heart','Vous d\'abord','Si le film n\'est pas la bonne solution, on vous le dit.'],['shield','Garantie fabricant','Des films de marque, garantis jusqu\'à 10 ans.'],['clock','Réponse rapide','Votre devis par e-mail sous 24 h, et votre date réservée en ligne.']];
+const FAQ=[['Comment ça se passe pour commencer ?','Répondez au questionnaire (2 minutes, photos en option). Vous recevez votre devis par e-mail sous 24 h, vous l\'acceptez en ligne et vous choisissez directement votre date d\'intervention. Pas besoin d\'appel.'],['Combien de temps dure la pose ?','Quelques heures pour la plupart des maisons. Vous avez la durée exacte dans le devis.'],['Le film convient-il à mes vitres ?','Dans la plupart des cas, oui. Certains vitrages, comme le triple vitrage, demandent une vérification : on la fait toujours avant de poser.'],['Faut-il une visite avant la pose ?','Pas forcément : vos réponses et vos photos suffisent souvent pour le devis. Si un détail est à vérifier, on mesure le jour de l\'intervention ou on passe avant, gratuitement.'],['Puis-je laver mes vitres après la pose ?','Pas pendant le séchage du film, qui dure environ un mois. C\'est pour ça qu\'on revient au bout d\'un mois : contrôle et nettoyage complet, inclus dans le prix.'],['Peut-on retirer le film plus tard ?','Oui, il se retire proprement par un professionnel, et peut être remplacé par un autre.']];
+const TOWNS=['Rouen','Mont-Saint-Aignan','Bois-Guillaume','Sotteville-lès-Rouen','Le Grand-Quevilly','Elbeuf','Barentin','Yvetot','Louviers','Val-de-Reuil','Évreux','Vernon','Dieppe','Fécamp','Bolbec','Le Havre','Lisieux','Caen','Et plus loin sur demande'];
+const LIEUX=['Maisons','Appartements','Copropriétés','Commerces','Bureaux','Vérandas','Restaurants','Cabinets médicaux','Écoles','Hôtels'];
+
+/* ----- rendu des sections ----- */
+const card=([k,t,d])=>`<div class="card"><span class="bub">${ico(k)}</span><h3>${t}</h3><p>${d}</p></div>`;
+$('#whyFilm').innerHTML=WHY_FILM.map(card).join('');
+$('#benefits').innerHTML=BENEFITS.map(card).join('');
+$('#whyUs').innerHTML=WHY_US.map(card).join('');
+const allServ=[...Object.entries(SERVICES),['lavage',LAVAGE]];
+$('#mgrid').innerHTML=allServ.map(([k,s])=>`<button class="mcard" data-service="${k}"><span class="bub">${ico(s.ico)}</span><span><b>${s.nom}</b><small>${s.court}</small></span></button>`).join('');
+$('#msubs').innerHTML=Object.entries(SERVICES).map(([k,s])=>`<button data-service="${k}">${s.nom}</button>`).join('');
+$('#fserv').innerHTML=allServ.map(([k,s])=>`<li><a href="#" data-service="${k}">${s.nom}</a></li>`).join('');
+$('#solGrid').innerHTML=Object.entries(SERVICES).map(([k,s])=>`<button class="scard" data-service="${k}"><div class="pic" data-photo="${k}" data-ico="${s.ico}"></div><div class="body"><h3>${s.nom}</h3><p>${s.carte}</p><span class="more">En savoir plus ${ico('arrow')}</span></div></button>`).join('');
+$('#towns').innerHTML=TOWNS.map(t=>`<span>${t}</span>`).join('');
+$('#mrow').innerHTML=[...LIEUX,...LIEUX].map(t=>`<span>${t}</span>`).join('');
+$('#faqList').innerHTML=FAQ.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}${ico('plus')}</summary><p>${a}</p></details>`).join('');
+
+function photo(el){const k=el.dataset.photo,src=PHOTOS[k];el.querySelectorAll('img,.ph-ico').forEach(n=>n.remove());
+  if(src){el.classList.remove('none');el.insertAdjacentHTML('afterbegin',`<img src="${esc(src)}" alt="" loading="lazy" decoding="async" style="object-position:${CADRAGE[k]||'center'}">`);const im=el.querySelector('img');const ok=()=>im.classList.add('ok');im.complete?ok():(im.addEventListener('load',ok),im.addEventListener('error',ok));}
+  else{el.classList.add('none');el.insertAdjacentHTML('afterbegin',`<span class="ph-ico">${ico(el.dataset.ico||'window')}</span>`);}}
+$$('[data-photo]').forEach(photo);
+if(LEGENDE_HERO){$('#heroCap').hidden=false;$('#heroCap').textContent=LEGENDE_HERO;}
+
+/* réalisations */
+function carousel(track,prev,next,count){
+  const step=()=>(track.firstElementChild?.getBoundingClientRect().width||300)+24;
+  const upd=()=>{const n=track.children.length,per=Math.max(1,Math.round(track.clientWidth/step())),i=Math.min(n,Math.round(track.scrollLeft/step())+per);
+    if(count)count.textContent=`${Math.min(i,n)} / ${n}`;prev.disabled=track.scrollLeft<4;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;};
+  prev.onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});next.onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});
+  track.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
+}
+if(REALISATIONS.length){
+  $('#csTrack').innerHTML=REALISATIONS.map((r,i)=>`<article class="cs"><div class="pic" data-photo="cs${i}"></div><div class="body"><div class="tags"><b>${esc(r.type)}</b><span>${esc(r.lieu)}</span></div><h3>${esc(r.titre)}</h3><p>${esc(r.texte)}</p>${r.date?`<span class="done">TERMINÉ EN ${esc(r.date).toUpperCase()}</span>`:''}</div></article>`).join('');
+  REALISATIONS.forEach((r,i)=>PHOTOS['cs'+i]=r.photo);$$('#csTrack [data-photo]').forEach(photo);
+  carousel($('#csTrack'),$('#csPrev'),$('#csNext'),$('#csCount'));
+}else{$('#csArrows').hidden=true;$('#csEmpty').hidden=false;}
+/* avis */
+const stars=n=>'★★★★★'.slice(0,Math.round(n))+'☆☆☆☆☆'.slice(0,5-Math.round(n));
+if(AVIS.length){
+  const m=AVIS.reduce((s,a)=>s+a.note,0)/AVIS.length;
+  $('#rating').hidden=false;$('#rating').innerHTML=`<span class="stars">${stars(m)}</span>${m.toFixed(1).replace('.',',')} · ${AVIS.length} avis Google`;
+  $('#rvTrack').innerHTML=AVIS.map(a=>`<article class="rv"><span class="stars">${stars(a.note)}</span><p>${esc(a.texte)}</p><div class="who"><b>${esc(a.nom)}</b>${esc(a.detail||'')}</div></article>`).join('');
+  carousel($('#rvTrack'),$('#rvPrev'),$('#rvNext'));
+  const a=AVIS[0];$('#heroQuote').hidden=false;$('#heroQuote').innerHTML=`<span class="stars">${stars(a.note)}</span><br>« ${esc(a.texte.slice(0,140))}${a.texte.length>140?'…':''} »<br><b style="color:#fff">${esc(a.nom)}</b>`;
+}else{$('#rvArrows').hidden=true;$('#rvEmpty').hidden=false;if(CONTACT.avisGoogle)$('#rvLeave').href=CONTACT.avisGoogle;else $('#rvLeave').hidden=true;}
+
+/* coordonnées */
+$$('[data-c]').forEach(e=>e.textContent=CONTACT[e.dataset.c]);
+
+$$('[data-mail]').forEach(a=>a.href='mailto:'+CONTACT.mail);
+function waLink(t){return 'https://wa.me/'+CONTACT.wa+'?text='+encodeURIComponent(t||CONTACT.waMsg);}
+$$('[data-wa]').forEach(a=>a.href=waLink());
+
+/* menu */
+const dd=$('#dd');
+dd.querySelector('button').onclick=e=>{e.stopPropagation();const o=dd.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);};
+dd.addEventListener('mouseenter',()=>matchMedia('(hover:hover)').matches&&dd.classList.add('open'));
+dd.addEventListener('mouseleave',()=>matchMedia('(hover:hover)').matches&&dd.classList.remove('open'));
+document.addEventListener('click',e=>{if(!dd.contains(e.target))dd.classList.remove('open');});
+const drawer=$('#drawer');
+$('#burger').onclick=()=>{drawer.classList.add('open');document.body.style.overflow='hidden';};
+const closeDrawer=()=>{drawer.classList.remove('open');if(!$('#view').classList.contains('open'))document.body.style.overflow='';};
+$$('#drawer [data-close]').forEach(a=>a.addEventListener('click',closeDrawer));
+$('#msv').onclick=()=>$('#msubs').hidden=!$('#msubs').hidden;
+
+/* retour en haut */
+const tt=$('#totop');addEventListener('scroll',()=>tt.hidden=scrollY<700,{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* toutes les photos se téléchargent en arrière-plan dès que la page est affichée */
+addEventListener('load',()=>setTimeout(()=>{$$('img[loading=lazy]').forEach(i=>i.loading='eager');Object.values(PHOTOS).forEach(u=>{if(u){const i=new Image();i.src=u;}});},200));
+
+/* ----- pages en surimpression ----- */
+const view=$('#view'),vbody=$('#vbody');
+function openView(html){vbody.innerHTML=html;view.classList.add('open');view.scrollTop=0;document.body.style.overflow='hidden';dd.classList.remove('open');drawer.classList.remove('open');}
+function closeView(){view.classList.remove('open');document.body.style.overflow='';}
+view.addEventListener('click',e=>{if(e.target.closest('[data-vclose]')){e.preventDefault();closeView();}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeView();closeDrawer();dd.classList.remove('open');}});
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-service]');if(s){e.preventDefault();showService(s.dataset.service);return;}
+  const q=e.target.closest('[data-quiz]');if(q){e.preventDefault();startQuiz(q.dataset.quiz||'');}
+});
+function showService(k){
+  const s=k==='lavage'?LAVAGE:SERVICES[k];
+  const others=allServ.filter(([x])=>x!==k).slice(0,3);
+  openView(`<section class="svhero"><div class="wrap grid2"><div><p class="crumb" style="color:#8d9bb2"><a href="#" data-vclose>Accueil</a> › Services</p><span class="eyebrow" style="color:#6fb1ff">${s.court}</span><h1>${s.nom}</h1><p class="lead" style="color:#c6d2e3">${s.texte}</p><div class="btns"><button class="btn" data-quiz="${k==='lavage'?'lavage':'film:'+k}">Devis gratuit</button><a class="btn outw" target="_blank" rel="noopener" href="${waLink()}">WhatsApp</a></div></div><div class="pic" data-photo="${k}" data-ico="${s.ico}"></div></div></section>
+  <section class="sec"><div class="wrap split2" style="align-items:start"><div><span class="eyebrow">Ce que ça vous apporte</span><h2 class="h2">Les avantages</h2><ul class="checks">${s.points.map(p=>`<li>${ico('check')}${p}</li>`).join('')}</ul></div><div class="card"><span class="bub">${ico('home')}</span><h3>Idéal pour</h3><p>${s.ideal}</p><div class="btns" style="margin-top:20px"><button class="btn" data-quiz="${k==='lavage'?'lavage':'film:'+k}">Demander mon devis</button></div></div></div></section>
+  <section class="sec alt"><div class="wrap"><h2 class="h2">Nos autres solutions</h2><div class="grid g3">${others.map(([x,o])=>`<button class="card" data-service="${x}" style="text-align:left;cursor:pointer"><span class="bub">${ico(o.ico)}</span><h3>${o.nom}</h3><p>${o.court}</p><span class="more">En savoir plus ${ico('arrow')}</span></button>`).join('')}</div></div></section>`);
+  vbody.querySelectorAll('[data-photo]').forEach(photo);
+}
+
+/* ----- questionnaire ----- */
+const Q={};
+const LOGEMENTS=[['maison','Maison','home'],['appartement','Appartement','flat'],['residence','Résidence / copropriété','building'],['pro','Commerce ou bureaux','shop']];
+const PRESTA=[['lavage','Lavage de vitres','drop','Une fois ou en formule régulière'],['film','Pose de film','window','Chaleur, vis-à-vis, sécurité…'],['both','Les deux','both','Film + lavage']];
+const BESOINS=[['chaleur','Chaleur','sun'],['visavis','Vis-à-vis','eye'],['securite','Sécurité','shield'],['uv','UV','uv'],['deco','Déco / dépoli','deco'],['veranda','Véranda / toit vitré','home'],['froid','Isolation / froid','snow'],['autre','Autre','q']];
+const VITRAGES=[['simple','Simple vitrage'],['double','Double vitrage'],['triple','Triple vitrage'],['nsp','Je ne sais pas']];
+// Types de vitrages : nom, repère de taille, largeur × hauteur (cm) pour le dessin, nombre de vantaux
+const VITRES=[['petite','Petite fenêtre','salle de bain, WC · ≈ 60 × 60 cm',60,60,1],['standard','Fenêtre','1 ou 2 battants · ≈ 120 × 120 cm',120,120,2],['porte','Porte-fenêtre','≈ 120 × 215 cm',120,215,2],['baie','Baie vitrée','coulissante 2 vantaux · ≈ 240 × 215 cm',240,215,2],['grande','Grande baie','3 ou 4 vantaux · ≈ 360 × 215 cm',360,215,3],['velux','Fenêtre de toit','type Velux · ≈ 80 × 100 cm',80,100,1]];
+const VITRINE=['vitrine','Vitrine ou porte vitrée','commerce · ≈ 200 × 250 cm la vitre',200,250,1];
+const TOIT=['toit','Panneau de véranda / toit','≈ 100 × 150 cm le panneau',100,150,1];
+const FREQ=[['once','Une fois'],['1m','Tous les mois'],['2m','Tous les 2 mois'],['3m','Tous les 3 mois']];
+const ACCES=[['plain','Tout est accessible','plain-pied ou étage avec balcon'],['etage','Fenêtres en étage','sans balcon, à vérifier'],['nsp','Je ne sais pas','on regarde sur les photos']];
+const PRIX_LAVAGE='À partir de 10 € la fenêtre · 45 € minimum par passage, déplacement compris';
+const label=(arr,v)=>(arr.find(a=>a[0]===v)||[])[1]||'';
+const isFilm=()=>Q.service==='film'||Q.service==='both',isLav=()=>Q.service==='lavage'||Q.service==='both';
+function steps(){const s=['logement'];if(!Q.preset)s.push('service');
+  if(isFilm())s.push('besoins','vitrage','vitres');if(isLav())s.push('lavage','options');
+  s.push('photos','coord');return s;}
+function startQuiz(pre){for(const k in Q)delete Q[k];Q.besoins=[];Q.vf={};Q.vl={};Q.photos=[];Q.cotes='deux';Q.freq='once';
+  if(pre==='lavage'){Q.service='lavage';Q.preset=true;}else if(pre.startsWith('film:')){Q.service='film';Q.preset=true;const b=pre.slice(5);if(SERVICES[b])Q.besoins=[b];}
+  Q.i=0;openView('<div class="quiz" id="quiz"></div>');renderQ();}
+const tile=(name,v,lab,ic,sub,multi)=>{const on=multi?Q[name].includes(v):Q[name]===v;return `<button class="tile${ic?'':' c'}" data-k="${name}" data-v="${v}" ${multi?'data-multi':''} aria-pressed="${on}">${ic?`<span class="bub">${ico(ic)}</span>`:''}<span>${lab}${sub?`<small>${sub}</small>`:''}</span></button>`;};
+const tileC=(name,v,lab,ic,multi)=>{const on=multi?Q[name].includes(v):Q[name]===v;return `<button class="tile cc" data-k="${name}" data-v="${v}" ${multi?'data-multi':''} aria-pressed="${on}"><span class="bub" aria-hidden="true">${ico(ic)}</span><span>${lab}</span></button>`;};
+function sizes(){const l=[...VITRES];if(Q.logement==='pro'||Q.logement==='residence')l.push(VITRINE);if(isFilm()&&Q.besoins.includes('veranda'))l.push(TOIT);return l;}
+// Petit dessin à l'échelle : toutes les fenêtres partagent la même échelle pour qu'on compare les tailles d'un coup d'œil
+function pico(w,h,n){const s=.2,W=Math.round(w*s),H=Math.round(h*s),x=(80-W)/2,y=54-H;let m='';for(let i=1;i<n;i++)m+=`<line x1="${x+W*i/n}" y1="${y}" x2="${x+W*i/n}" y2="${y+H}"/>`;
+  return `<svg class="pico" viewBox="0 0 80 56" aria-hidden="true"><line class="sol" x1="0" y1="55" x2="80" y2="55"/><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="1.5"/>${m}</svg>`;}
+const nbof=o=>sizes().reduce((t,[k])=>t+(+o[k]||0),0);
+const detail=o=>sizes().filter(([k])=>+o[k]>0).map(([k,l])=>`${+o[k]} × ${l.toLowerCase()}`).join(', ');
+function counters(key){const o=Q[key];return `<div class="cnt" data-cnt="${key}">${sizes().map(([k,l,sub,w,h,n])=>`<div class="crow${(+o[k]||0)>0?' on':''}">${pico(w,h,n)}<div><b>${l}</b><small>${sub}</small></div><div class="step"><button type="button" data-c="${k}" data-d="-1" aria-label="Retirer : ${l}">−</button><input type="number" inputmode="numeric" min="0" max="200" data-n="${k}" value="${+o[k]||0}" aria-label="Nombre : ${l}"><button type="button" data-c="${k}" data-d="1" aria-label="Ajouter : ${l}">+</button></div></div>`).join('')}</div><p class="ctot" data-tot="${key}" aria-live="polite"></p>`;}
+// Photos : réduites dans le navigateur avant l'envoi (1600 px max)
+function lirePhoto(file){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78));};im.onerror=ko;im.src=r.result;};r.onerror=ko;r.readAsDataURL(file);});}
+
+function renderQ(){const S=steps(),k=S[Q.i],n=S.length,box=$('#quiz');let h='',ok=true;
+  const head=`<div class="qtop"><span>Étape ${Q.i+1} sur ${n}</span><span>Devis gratuit</span></div><div class="prog"><i style="width:${(Q.i+1)/n*100}%"></i></div>`;
+  if(k==='logement'){h=`<h2>Pour quel type de lieu ?</h2>${Q.preset?`<p class="help">${Q.service==='lavage'?'Lavage de vitres':'Pose de film'} · devis gratuit, sans engagement.</p>`:''}<div class="tiles">${LOGEMENTS.map(([v,l,i])=>tileC('logement',v,l,i)).join('')}</div>`;ok=!!Q.logement;}
+  if(k==='service'){h=`<h2>De quoi avez-vous besoin ?</h2><div class="tiles t3">${PRESTA.map(([v,l,i,s])=>tile('service',v,l,i,s)).join('')}</div>`;ok=!!Q.service;}
+  if(k==='besoins'){h=`<h2>Que voulez-vous améliorer ?</h2><p class="help">Plusieurs choix possibles.</p><div class="tiles t4">${BESOINS.map(([v,l,i])=>tileC('besoins',v,l,i,true)).join('')}</div>`;ok=Q.besoins.length>0;}
+  if(k==='vitrage'){h=`<h2>Quel est votre vitrage ?</h2><p class="help">Pas sûr ? Choisissez « Je ne sais pas » : on le voit sur vos photos ou sur place.</p><div class="tiles">${VITRAGES.map(([v,l])=>tileC('vitrage',v,l,'window')).join('')}</div>`;ok=!!Q.vitrage;}
+  if(k==='vitres'){h=`<h2>Combien de fenêtres à équiper ?</h2><p class="help">Comptez les fenêtres entières, pas les battants. Les dessins sont à la même échelle pour comparer les tailles.</p>${counters('vf')}`;ok=nbof(Q.vf)>0;}
+  if(k==='lavage'){const both=Q.service==='both';if(both&&!Q.vlInit){Q.vl={...Q.vf};Q.vlInit=true;}
+    h=`<h2>${both?'Et pour le lavage ?':'Combien de fenêtres à laver ?'}</h2><p class="help">${both?'On a repris les fenêtres du film : ajoutez celles à laver en plus.':'Comptez les fenêtres entières, pas les battants. Les dessins sont à la même échelle pour comparer les tailles.'}</p><p class="apartir">${ico('tag')}${PRIX_LAVAGE}</p>${counters('vl')}`;ok=nbof(Q.vl)>0;}
+  if(k==='options'){h=`<h2>Quelques précisions</h2><p class="qlabel">Côtés à laver</p><div class="tiles">${tile('cotes','deux','Intérieur et extérieur','',)}${tile('cotes','ext','Extérieur seulement','')}</div>
+    <label class="chk"><input type="checkbox" id="q_carreaux" ${Q.carreaux?'checked':''}><span><b>Petits carreaux ou croisillons</b><small>Vitres découpées en plusieurs carreaux</small></span></label>
+    <p class="qlabel">Accès aux fenêtres</p><div class="tiles t3">${ACCES.map(([v,l,s])=>tile('acces',v,l,'',s)).join('')}</div>
+    <p class="qlabel">Fréquence souhaitée</p><div class="tiles t4">${FREQ.map(([v,l])=>tile('freq',v,l)).join('')}</div><p class="small">Formule régulière : remise de 5 à 15 % sur chaque passage.</p>`;ok=!!Q.acces&&!!Q.freq;}
+  if(k==='photos'){h=`<h2>Des photos de vos vitres ?</h2><p class="help">Facultatif, mais une photo par type de fenêtre nous aide à faire un devis juste, sans visite. Jusqu'à 4 photos.</p>
+    <div class="phs">${Q.photos.map((p,i)=>`<div class="ph"><img src="${p}" alt="Photo ${i+1}"><button type="button" data-rm="${i}" aria-label="Retirer la photo ${i+1}">×</button></div>`).join('')}${Q.photos.length<4?`<label class="ph add">${ico('plus')}<span>Ajouter une photo</span><input type="file" accept="image/*" multiple id="q_ph" hidden></label>`:''}</div><p class="err" id="pherr" role="alert"></p>`;}
+  if(k==='coord'){h=`<h2>Où envoyer votre devis ?</h2><p class="help">Vous le recevez par e-mail sous 24 h. Vous pourrez l'accepter en ligne et choisir votre date d'intervention.</p>
+    <div class="fields" style="margin-top:24px">${[['prenom','Prénom *','given-name'],['nom','Nom','family-name'],['tel','Téléphone *','tel'],['email','E-mail *','email'],['adresse','Adresse de l\'intervention','street-address'],['cp','Code postal *','postal-code'],['ville','Ville *','address-level2']].map(([n,l,a])=>`<div class="fl${n==='adresse'?' full':''}"><label for="q_${n}">${l}</label><input id="q_${n}" data-f="${n}" autocomplete="${a}" value="${esc(Q[n]||'')}" ${n==='tel'?'type="tel"':n==='email'?'type="email"':n==='cp'?'inputmode="numeric" maxlength="5"':''}></div>`).join('')}
+    <div class="fl full"><label for="q_msg">Un détail à ajouter ?</label><textarea id="q_msg" data-f="msg" placeholder="Digicode, étage, stationnement, disponibilités…">${esc(Q.msg||'')}</textarea></div>
+    <div class="hp" aria-hidden="true"><label>Site <input id="q_site" tabindex="-1" autocomplete="off"></label></div></div><p class="err" id="qerr" role="alert"></p><p class="small">Vos informations servent uniquement à établir votre devis et organiser l'intervention. <a href="confidentialite.html" target="_blank" style="color:inherit;text-decoration:underline">Confidentialité</a></p>`;}
+  const next=k==='coord'?'Recevoir mon devis':k==='photos'&&!Q.photos.length?'Passer cette étape':'Suivant';
+  box.innerHTML=head+h+`<div class="qnav">${Q.i?`<button class="btn out" id="qprev">Précédent</button>`:'<span></span>'}<button class="btn" id="qnext" ${ok?'':'disabled style="opacity:.45;cursor:default"'}>${next}</button></div>`;
+  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const kk=b.dataset.k,v=b.dataset.v;
+    if(b.hasAttribute('data-multi')){Q[kk]=Q[kk].includes(v)?Q[kk].filter(x=>x!==v):[...Q[kk],v];}else Q[kk]=v;
+    if(kk==='service'){Q.besoins=v==='lavage'?[]:Q.besoins;Q.vlInit=false;}
+    renderQ();});
+  box.querySelectorAll('[data-f]').forEach(inp=>inp.oninput=()=>Q[inp.dataset.f]=inp.value);
+  const ca=$('#q_carreaux');if(ca)ca.onchange=()=>Q.carreaux=ca.checked;
+  const ph=$('#q_ph');if(ph)ph.onchange=async()=>{const files=[...ph.files].slice(0,4-Q.photos.length);
+    for(const f of files){try{Q.photos.push(await lirePhoto(f));}catch{$('#pherr').textContent='Une photo n\'a pas pu être lue.';}}renderQ();};
+  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{Q.photos.splice(+b.dataset.rm,1);renderQ();});
+  box.querySelectorAll('[data-cnt]').forEach(c=>{const key=c.dataset.cnt,o=Q[key];
+    const upd=()=>{c.querySelectorAll('.crow').forEach(r=>r.classList.toggle('on',(+r.querySelector('input').value||0)>0));
+      const nn=nbof(o),t=box.querySelector(`[data-tot="${key}"]`);
+      t.innerHTML=nn?`${nn} fenêtre${nn>1?'s':''}`:'<span>Indiquez au moins une fenêtre.</span>';
+      ok=nn>0;const nb=$('#qnext');if(nb){nb.disabled=!ok;nb.style.opacity=ok?'':'.45';nb.style.cursor=ok?'':'default';}};
+    c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const kk=b.dataset.c,inp=c.querySelector(`[data-n="${kk}"]`),v=Math.max(0,Math.min(200,(+inp.value||0)+(+b.dataset.d)));inp.value=v;o[kk]=v;upd();});
+    c.querySelectorAll('[data-n]').forEach(inp=>{inp.oninput=()=>{o[inp.dataset.n]=Math.max(0,Math.min(200,Math.floor(+inp.value)||0));upd();};inp.onblur=()=>{inp.value=+o[inp.dataset.n]||0;};inp.onfocus=()=>inp.select();});
+    upd();});
+  $('#qprev')&&($('#qprev').onclick=()=>{Q.i--;renderQ();view.scrollTop=0;});
+  $('#qnext')&&($('#qnext').onclick=async()=>{if(!ok)return;
+    if(k==='coord'){const tel=(Q.tel||'').replace(/\D/g,'');
+      if(!Q.prenom?.trim()||tel.length<10||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((Q.email||'').trim())||!/^\d{5}$/.test((Q.cp||'').trim())||!(Q.ville||'').trim()){$('#qerr').textContent='Indiquez votre prénom, un numéro valide, votre e-mail, votre code postal et votre ville.';return;}
+      envoyerDemande();return;}
+    Q.i++;renderQ();view.scrollTop=0;});
+}
+function fiche(){const L=['DEMANDE DE DEVIS · OBS Habitat',''];
+  L.push(`Client : ${Q.prenom||''} ${Q.nom||''}`.trim(),`Téléphone : ${Q.tel||''}`,`E-mail : ${Q.email||''}`,`Adresse : ${[Q.adresse,Q.cp,Q.ville].filter(Boolean).join(' ')}`,'',`Lieu : ${label(LOGEMENTS,Q.logement)}`,`Service : ${label(PRESTA,Q.service)}`);
+  if(isFilm())L.push(`Besoins : ${Q.besoins.map(b=>label(BESOINS,b)).join(', ')}`,`Vitrage : ${label(VITRAGES,Q.vitrage)}`,`Fenêtres à équiper : ${detail(Q.vf)}`);
+  if(isLav())L.push(`Fenêtres à laver : ${detail(Q.vl)}`,`Côtés : ${Q.cotes==='ext'?'extérieur seulement':'intérieur et extérieur'}${Q.carreaux?' · petits carreaux':''}`,`Accès : ${label(ACCES,Q.acces)}`,`Fréquence : ${label(FREQ,Q.freq).toLowerCase()}`);
+  if(Q.msg)L.push('',`Message : ${Q.msg}`);return L.join('\n');}
+async function envoyerDemande(){const nb=$('#qnext');nb.disabled=true;nb.textContent='Envoi en cours…';
+  const body={site:$('#q_site')?.value||'',service:Q.service,lieu:Q.logement,besoins:Q.besoins,vitrage:Q.vitrage,vitresFilm:isFilm()?Q.vf:{},vitresLavage:isLav()?Q.vl:{},cotes:Q.cotes,carreaux:!!Q.carreaux,acces:label(ACCES,Q.acces),freq:Q.freq,message:Q.msg||'',photos:Q.photos,
+    client:{prenom:Q.prenom?.trim(),nom:Q.nom?.trim()||'',tel:Q.tel,email:(Q.email||'').trim(),adresse:Q.adresse||'',cp:(Q.cp||'').trim(),ville:(Q.ville||'').trim()}};
+  let ok=false;try{const r=await fetch('/api/demande',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});ok=r.ok;}catch{}
+  merci(ok,Q.prenom,fiche(),'quiz');}
+function merci(sent,name,text,src){
+  openView(`<div class="quiz"><div class="okmark">${ico('check','style="width:32px;height:32px"')}</div><h2>${sent?'Demande envoyée, merci '+esc(name)+' !':'Plus qu\'une étape, '+esc(name)+'.'}</h2>
+  <p class="help">${sent?(src==='quiz'?'Vous recevez votre devis <b>par e-mail sous 24 h</b>. Dans ce mail, un bouton vous permet de l\'accepter et de choisir directement votre date d\'intervention. Pensez à regarder dans vos indésirables.':'On vous répond rapidement.'):'L\'envoi n\'a pas fonctionné. Votre demande est déjà rédigée : envoyez-la sur WhatsApp ou par e-mail.'}</p>
+  ${sent?'':`<div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(text)}">Envoyer sur WhatsApp</a><a class="btn out" href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Demande OBS Habitat')}&body=${encodeURIComponent(text)}">Envoyer par e-mail</a></div><div class="fiche">${esc(text)}</div>`}
+  <div class="btns"><button class="btn out" data-vclose>Retour au site</button></div></div>`);
+}
+$('#cform').addEventListener('submit',async e=>{e.preventDefault();const v=i=>$('#c'+i).value.trim();
+  if(!v(1)||v(3).replace(/\D/g,'').length<10||!/^\d{5}$/.test(v(4))){$('#cerr').textContent='Indiquez votre prénom, un numéro valide et votre code postal.';return;}
+  $('#cerr').textContent='';const text=['MESSAGE · OBS Habitat','',`Client : ${v(1)} ${v(2)}`.trim(),`Téléphone : ${v(3)}`,`Code postal : ${v(4)}`,v(5)?`E-mail : ${v(5)}`:'','',v(6)].filter((x,i)=>x||i<2).join('\n');
+  let ok=false;try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prenom:v(1),nom:v(2),tel:v(3),cp:v(4),email:v(5),message:v(6)})});ok=r.ok;}catch{}
+  merci(ok,v(1),text,'contact');});
+</script>
+</body>
+</html>
